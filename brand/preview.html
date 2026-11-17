@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Geona Labs — mark directions</title>
+<style>
+  :root {
+    --bg: #050505;
+    --panel: #101012;
+    --line: rgba(255, 255, 255, 0.14);
+    --text: #f2f2f2;
+    --muted: #8e8e8e;
+    --accent: #9fd0bb;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 56px 56px 64px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+    margin-bottom: 40px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    font-size: 34px;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+    margin: 10px 0 0;
+  }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: center; }
+  .num { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .stages { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stage {
+    height: 176px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #000;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .stage.light { background: #f5f5f2; border-color: transparent; }
+
+  .tone-dark { --ink: #f5f5f2; --paper: #0a0a0a; }
+  .tone-light { --ink: #0a0a0a; --paper: #f5f5f2; }
+  .stage svg { width: 108px; height: 108px; }
+
+  .row { display: flex; align-items: flex-end; gap: 16px; }
+  .size { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .size span { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .s32 svg { width: 32px; height: 32px; }
+  .s24 svg { width: 24px; height: 24px; }
+  .s16 svg { width: 16px; height: 16px; }
+  .lockup { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .lockup svg { width: 30px; height: 30px; }
+  .word { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+  .word small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 7.5px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  h2 { font-size: 15px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .notes {
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="mark-stamp" viewBox="0 0 48 48">
+        <rect x="7" y="5" width="34" height="31" fill="var(--ink)"/>
+        <path d="M14.5 20.5 21.5 27.5 34 14.5" stroke="var(--paper)" stroke-width="4.6" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+        <rect x="7" y="41" width="34" height="2.5" fill="#9FD0BB"/>
+      </symbol>
+      <symbol id="mark-horizon" viewBox="0 0 48 48">
+        <circle cx="24" cy="23" r="15.5" stroke="#9FD0BB" stroke-opacity="0.6" stroke-width="1.4" fill="none"/>
+        <path d="M8 33.5h32" stroke="#9FD0BB" stroke-width="2.2" stroke-linecap="square"/>
+        <path d="M14 33 24 17.5 34 33" stroke="var(--ink)" stroke-width="2.8" stroke-linejoin="miter" fill="none"/>
+        <circle cx="24" cy="12.6" r="1.6" fill="#9FD0BB"/>
+      </symbol>
+      <symbol id="mark-ridge" viewBox="0 0 48 48">
+        <g fill="var(--ink)">
+          <circle cx="10" cy="34.5" r="2.4"/>
+          <circle cx="17" cy="34.5" r="2.4"/><circle cx="17" cy="29.5" r="2.4"/>
+          <circle cx="24" cy="34.5" r="2.4"/><circle cx="24" cy="29.5" r="2.4"/><circle cx="24" cy="24.5" r="2.4"/>
+          <circle cx="31" cy="34.5" r="2.4"/><circle cx="31" cy="29.5" r="2.4"/>
+          <circle cx="38" cy="34.5" r="2.4"/>
+        </g>
+        <circle cx="24" cy="19.5" r="2.8" fill="#9FD0BB"/>
+        <path d="M8 39.5h32" stroke="#9FD0BB" stroke-width="1.6" stroke-linecap="square" opacity="0.7"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="head">
+    <div>
+      <div class="eyebrow">Geona Labs / identity</div>
+      <h1>Three marks, one idea: ground + proof.</h1>
+    </div>
+    <div class="eyebrow">v1 · 14.11.26</div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-top"><span class="num">01 / STAMP</span><span class="eyebrow">Recommended</span></div>
+      <div class="stages">
+        <div class="stage tone-dark"><svg><use href="#mark-stamp"/></svg></div>
+        <div class="stage light tone-light"><svg><use href="#mark-stamp"/></svg></div>
+      </div>
+      <div class="row">
+        <div class="size s32 tone-dark"><svg><use href="#mark-stamp"/></svg><span>32</span></div>
+        <div class="size s24 tone-dark"><svg><use href="#mark-stamp"/></svg><span>24</span></div>
+        <div class="size s16 tone-dark"><svg><use href="#mark-stamp"/></svg><span>16</span></div>
+        <div class="lockup tone-dark">
+          <svg><use href="#mark-stamp"/></svg>
+          <div class="word">Geona Labs<small>Applied AI research</small></div>
+        </div>
+      </div>
+      <div><h2>A proof stamp, pressed on the ground</h2>
+      <p>A solid tile with the tick knocked out, sitting just above a mint ground rule. The silhouette survives at 16px, which is where most marks die.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="card-top"><span class="num">02 / HORIZON</span><span class="eyebrow">Closest to current</span></div>
+      <div class="stages">
+        <div class="stage tone-dark"><svg><use href="#mark-horizon"/></svg></div>
+        <div class="stage light tone-light"><svg><use href="#mark-horizon"/></svg></div>
+      </div>
+      <div class="row">
+        <div class="size s32 tone-dark"><svg><use href="#mark-horizon"/></svg><span>32</span></div>
+        <div class="size s24 tone-dark"><svg><use href="#mark-horizon"/></svg><span>24</span></div>
+        <div class="size s16 tone-dark"><svg><use href="#mark-horizon"/></svg><span>16</span></div>
+        <div class="lockup tone-dark">
+          <svg><use href="#mark-horizon"/></svg>
+          <div class="word">Geona Labs<small>Applied AI research</small></div>
+        </div>
+      </div>
+      <div><h2>A survey line over a ridgeline</h2>
+      <p>An evolution of the mark already in the header: thin ring, mint survey line, and a peak that reads as both a mountain and an A.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="card-top"><span class="num">03 / RIDGE</span><span class="eyebrow">Most digital</span></div>
+      <div class="stages">
+        <div class="stage tone-dark"><svg><use href="#mark-ridge"/></svg></div>
+        <div class="stage light tone-light"><svg><use href="#mark-ridge"/></svg></div>
+      </div>
+      <div class="row">
+        <div class="size s32 tone-dark"><svg><use href="#mark-ridge"/></svg><span>32</span></div>
+        <div class="size s24 tone-dark"><svg><use href="#mark-ridge"/></svg><span>24</span></div>
+        <div class="size s16 tone-dark"><svg><use href="#mark-ridge"/></svg><span>16</span></div>
+        <div class="lockup tone-dark">
+          <svg><use href="#mark-ridge"/></svg>
+          <div class="word">Geona Labs<small>Applied AI research</small></div>
+        </div>
+      </div>
+      <div><h2>A signal rising out of the dot grid</h2>
+      <p>Built from the same dot grid the hero uses. One mint dot at the summit says where the reading came from.</p></div>
+    </section>
+  </div>
+
+  <div class="notes">
+    <span>COLOURS  #F5F5F2  #9FD0BB  #0A0A0A</span>
+    <span>TESTED AT 108 / 32 / 24 / 16px — BOTH TONES</span>
+    <span>SVG, TWO COLOURS, NO GRADIENTS</span>
+  </div>
+</body>
+</html>

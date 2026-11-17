@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Footer from "@/components/Footer";
+import ProductCard from "@/components/ProductCard";
+import Reveal from "@/components/Reveal";
+import ScrollFX from "@/components/ScrollFX";
+import VideoBackdrop from "@/components/VideoBackdrop";
+import { PRODUCTS } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Products",
+  description:
+    "CareCert, Carbonly and Exilink: three products from Geona Labs, two live today, each one checkable rather than announced.",
+  alternates: { canonical: "/products" },
+};
+
+export default function ProductsPage() {
+  const flagship = PRODUCTS.find((product) => product.flagship);
+  const rest = PRODUCTS.filter((product) => !product.flagship);
+
+  return (
+    <>
+      <VideoBackdrop variant="inner" />
+      <ScrollFX />
+
+      <main id="main">
+        <section className="section-tight pt-12 md:pt-16">
+          <div className="container-lab" data-hero-parallax>
+            <h1 className="display h-page">
+              Three products. Two live today.
+            </h1>
+            <p className="lede mt-7">
+              Everything the lab ships stays a link you can open and check, not a
+              claim on a slide. If a number is not ready, the page says so.
+            </p>
+          </div>
+        </section>
+
+        <section aria-label="Flagship product" className="pb-5">
+          <div className="container-lab">
+            {flagship ? (
+              <Reveal>
+                <div data-scroll-drift>
+                  <ProductCard product={flagship} featured />
+                </div>
+              </Reveal>
+            ) : null}
+          </div>
+        </section>
+
+        <section aria-label="Other products" className="section-tight pt-0">
+          <div className="container-lab">
+            <div className="grid gap-5 md:grid-cols-2">
+              {rest.map((product, index) => (
+                <Reveal key={product.id} delay={index * 0.08} className="h-full">
+                  <ProductCard product={product} />
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={0.1}>
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[color:var(--line)] pt-6">
+                <p className="max-w-[48ch] text-[13px] leading-relaxed text-[var(--muted)]">
+                  Product status is reviewed with the research that supports it.
+                  A preview is not a release, and this page will say so.
+                </p>
+                <Link href="/research" className="link-arrow">
+                  See the research behind them
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </>
+  );
+}

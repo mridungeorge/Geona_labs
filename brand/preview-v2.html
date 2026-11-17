@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Geona Labs — mark directions v2</title>
+<style>
+  :root {
+    --bg: #050505;
+    --panel: #101012;
+    --line: rgba(255, 255, 255, 0.14);
+    --text: #f2f2f2;
+    --muted: #8e8e8e;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 52px 52px 60px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 { font-size: 32px; letter-spacing: -0.04em; font-weight: 600; margin: 10px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .num { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .tag { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--mint, #9FD0BB); white-space: nowrap; }
+  .stages { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stage {
+    height: 152px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: #000;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .stage.light { background: #f5f5f2; border-color: transparent; }
+  .tone-dark { --ink: #f5f5f2; --paper: #0a0a0a; }
+  .tone-light { --ink: #0a0a0a; --paper: #f5f5f2; }
+  .stage svg { width: 96px; height: 96px; }
+  .row { display: flex; align-items: flex-end; gap: 12px; }
+  .size { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .size span { font-family: var(--mono); font-size: 9px; color: var(--muted); }
+  .s32 svg { width: 32px; height: 32px; }
+  .s24 svg { width: 24px; height: 24px; }
+  .s16 svg { width: 16px; height: 16px; }
+  .lockup { display: flex; align-items: center; gap: 9px; margin-left: auto; }
+  .lockup svg { width: 28px; height: 28px; }
+  .word { font-size: 12.5px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+  .word small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 7px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  h2 { font-size: 14px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 5px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+  .notes {
+    margin-top: 32px; border-top: 1px solid var(--line); padding-top: 16px;
+    display: flex; justify-content: space-between; gap: 32px;
+    font-family: var(--mono); font-size: 10px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- 01 CORE: a core sample, strata banded, one layer mint -->
+      <symbol id="core" viewBox="0 0 48 48">
+        <ellipse cx="24" cy="9.7" rx="12" ry="4.6" stroke="var(--ink)" stroke-width="1.6" fill="none"/>
+        <path d="M12 9.7v27.4M36 9.7v27.4" stroke="var(--ink)" stroke-width="1.6"/>
+        <path d="M12 37.1a12 4.6 0 0 0 24 0" stroke="var(--ink)" stroke-width="1.6" fill="none"/>
+        <path d="M12.3 16.9h23.4M12.2 32.3h16.6" stroke="var(--ink)" stroke-width="1.1" opacity=".4"/>
+        <path d="M12.1 25.7h23.8" stroke="#9FD0BB" stroke-width="2.8"/>
+      </symbol>
+
+      <!-- 02 CONTOUR: nested survey contours over a ground line -->
+      <symbol id="contour" viewBox="0 0 48 48">
+        <path d="M6.5 37 24 8.5 41.5 37" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linejoin="miter"/>
+        <path d="M13 37 24 18 35 37" stroke="#9FD0BB" stroke-width="2.1" fill="none" stroke-linejoin="miter"/>
+        <path d="M19.2 37 24 28.3 28.8 37" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linejoin="miter"/>
+        <path d="M5 41.5h38" stroke="var(--ink)" stroke-width="1" opacity=".4"/>
+        <circle cx="24" cy="5.6" r="1.7" fill="#9FD0BB"/>
+      </symbol>
+
+      <!-- 03 SIGNAL: the ground line rises once, a evidence point at the top -->
+      <symbol id="signal" viewBox="0 0 48 48">
+        <path d="M5 33.5h10.5L22.3 14l7 19.5H43" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linejoin="miter"/>
+        <circle cx="22.3" cy="14" r="2.4" fill="#9FD0BB"/>
+        <path d="M5 39.5h38" stroke="var(--ink)" stroke-width="1" opacity=".35"/>
+      </symbol>
+
+      <!-- 04 PIXEL G: a block G with a mint sample in the counter -->
+      <symbol id="pixelg" viewBox="0 0 48 48">
+        <g fill="var(--ink)">
+          <rect x="9" y="7" width="30" height="5"/>
+          <rect x="9" y="7" width="5" height="30"/>
+          <rect x="9" y="32" width="30" height="5"/>
+          <rect x="34" y="23.5" width="5" height="13.5"/>
+          <rect x="24" y="23.5" width="15" height="5"/>
+        </g>
+        <rect x="19" y="17" width="5" height="5" fill="#9FD0BB"/>
+        <rect x="9" y="42" width="30" height="2" fill="#9FD0BB"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="head">
+    <div>
+      <div class="eyebrow">Geona Labs / identity / round two</div>
+      <h1>Four less obvious marks.</h1>
+    </div>
+    <div class="eyebrow">v2 · 15.11.26</div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-top"><span class="num">01 / CORE</span><span class="tag">Chosen</span></div>
+      <div class="stages">
+        <div class="stage tone-dark"><svg><use href="#core"/></svg></div>
+        <div class="stage light tone-light"><svg><use href="#core"/></svg></div>
+      </div>
+      <div class="row">
+        <div class="size s32 tone-dark"><svg><use href="#core"/></svg><span>32</span></div>
+        <div class="size s24 tone-dark"><svg><use href="#core"/></svg><span>24</span></div>
+        <div class="size s16 tone-dark"><svg><use href="#core"/></svg><span>16</span></div>
+        <div class="lockup tone-dark"><svg><use href="#core"/></svg>
+          <div class="word">Geona Labs<small>Applied AI research</small></div></div>
+      </div>
+      <div><h2>A core sample, banded</h2>
+      <p>Ground, drilled and read. A mint stratum marks the layer the lab is testing. Nothing else in the category looks like a drill core.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="card-top"><span class="num">02 / CONTOUR</span><span class="tag">Most topographic</span></div>
+      <div class="stages">
+        <div class="stage tone-dark"><svg><use href="#contour"/></svg></div>
+        <div class="stage light tone-light"><svg><use href="#contour"/></svg></div>
+      </div>
+      <div class="row">
+        <div class="size s32 tone-dark"><svg><use href="#contour"/></svg><span>32</span></div>
+        <div class="size s24 tone-dark"><svg><use href="#contour"/></svg><span>24</span></div>
+        <div class="size s16 tone-dark"><svg><use href="#contour"/></svg><span>16</span></div>
+        <div class="lockup tone-dark"><svg><use href="#contour"/></svg>
+          <div class="word">Geona Labs<small>Applied AI research</small></div></div>
+      </div>
+      <div><h2>A hill, read as a contour map</h2>
+      <p>Three survey lines over one ground rule. The peak is the A in Applied; the mint line is the reading that matters.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="card-top"><span class="num">03 / SIGNAL</span><span class="tag">Most direct</span></div>
+      <div class="stages">
+        <div class="stage tone-dark"><svg><use href="#signal"/></svg></div>
+        <div class="stage light tone-light"><svg><use href="#signal"/></svg></div>
+      </div>
+      <div class="row">
+        <div class="size s32 tone-dark"><svg><use href="#signal"/></svg><span>32</span></div>
+        <div class="size s24 tone-dark"><svg><use href="#signal"/></svg><span>24</span></div>
+        <div class="size s16 tone-dark"><svg><use href="#signal"/></svg><span>16</span></div>
+        <div class="lockup tone-dark"><svg><use href="#signal"/></svg>
+          <div class="word">Geona Labs<small>Applied AI research</small></div></div>
+      </div>
+      <div><h2>The line stays on the ground</h2>
+      <p>One rise, one measured point, then back down. A telemetry trace rather than a mountain; reads instantly at 16px.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="card-top"><span class="num">04 / PIXEL G</span><span class="tag">Most typographic</span></div>
+      <div class="stages">
+        <div class="stage tone-dark"><svg><use href="#pixelg"/></svg></div>
+        <div class="stage light tone-light"><svg><use href="#pixelg"/></svg></div>
+      </div>
+      <div class="row">
+        <div class="size s32 tone-dark"><svg><use href="#pixelg"/></svg><span>32</span></div>
+        <div class="size s24 tone-dark"><svg><use href="#pixelg"/></svg><span>24</span></div>
+        <div class="size s16 tone-dark"><svg><use href="#pixelg"/></svg><span>16</span></div>
+        <div class="lockup tone-dark"><svg><use href="#pixelg"/></svg>
+          <div class="word">Geona Labs<small>Applied AI research</small></div></div>
+      </div>
+      <div><h2>A monogram built from the type</h2>
+      <p>The G comes from the same pixel grid as the display face, with one mint block left in the counter as the sample.</p></div>
+    </section>
+  </div>
+
+  <div class="notes">
+    <span>EVERY MARK IS ONE SVG, TWO COLOURS</span>
+    <span>TESTED AT 96 / 32 / 24 / 16px — BOTH TONES</span>
+    <span>01 CORE IS THE MARK IN THE SITE</span>
+  </div>
+</body>
+</html>

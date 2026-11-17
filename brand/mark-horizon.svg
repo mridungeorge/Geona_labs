@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Geona Labs horizon mark">
+  <circle cx="24" cy="23" r="15.5" stroke="#9FD0BB" stroke-opacity="0.55" stroke-width="1.4"/>
+  <path d="M8 33.5h32" stroke="#9FD0BB" stroke-width="2.2" stroke-linecap="square"/>
+  <path d="M14 33 24 17.5 34 33" stroke="#F2F2F2" stroke-width="2.8" stroke-linejoin="miter"/>
+  <circle cx="24" cy="12.6" r="1.6" fill="#9FD0BB"/>
+</svg>

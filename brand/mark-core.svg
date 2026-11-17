@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Geona Labs core mark">
+  <ellipse cx="24" cy="9.7" rx="12" ry="4.6" stroke="#F5F5F2" stroke-width="1.6"/>
+  <path d="M12 9.7v27.4M36 9.7v27.4" stroke="#F5F5F2" stroke-width="1.6"/>
+  <path d="M12 37.1a12 4.6 0 0 0 24 0" stroke="#F5F5F2" stroke-width="1.6"/>
+  <path d="M12.3 16.9h23.4M12.2 32.3h16.6" stroke="#F5F5F2" stroke-width="1.1" opacity="0.4"/>
+  <path d="M12.1 25.7h23.8" stroke="#9FD0BB" stroke-width="2.8"/>
+</svg>
