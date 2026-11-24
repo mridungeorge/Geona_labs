@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import ScrollFX from "@/components/ScrollFX";
 import VideoBackdrop from "@/components/VideoBackdrop";
-import { PRODUCTS } from "@/lib/config";
+import { COUNTS, PRODUCTS, numberWord } from "@/src/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/products",
   title: "Products",
   description:
-    "CareCert, Carbonly and Exilink: three products from Geona Labs, two live today, each one checkable rather than announced.",
-  alternates: { canonical: "/products" },
-};
+    `CareCert, Carbonly and Exilink: ${numberWord(COUNTS.products).toLowerCase()} products from Geona Labs, ${numberWord(COUNTS.live).toLowerCase()} live today, each one checkable rather than announced.`,
+});
 
 export default function ProductsPage() {
   const flagship = PRODUCTS.find((product) => product.flagship);
@@ -27,7 +28,7 @@ export default function ProductsPage() {
         <section className="section-tight pt-12 md:pt-16">
           <div className="container-lab" data-hero-parallax>
             <h1 className="display h-page">
-              Three products. Two live today.
+              {numberWord(COUNTS.products)} products. {numberWord(COUNTS.live)} live today.
             </h1>
             <p className="lede mt-7">
               Everything the lab ships stays a link you can open and check, not a

@@ -2,7 +2,6 @@
  * floor: 0 FAIL · fixed: 15 (7a, 7b, 24b, 26a, 26b, 29, 39a, 40, 48, 54, 63, F3, F25, render, 49b waived) · structural: 6 printed (44c, 58, 59, 77, 78, 79)
  * built: the project · redesign: polish · v2.0.0 */
 /* Hallmark · waive 28b · below the fold and not the LCP: the film mounts after the load event, behind the CSS poster glow · the video fades in over a poster layer already painted */
-/* Hallmark · waive 49b · a.link-arrow.mt-6 in the featured product card, min-height 44px so two lines keep the tap target · research behind CareCert stays one honest phrase, evaluation and verification, so it wraps at 320px instead of clipping */
 /* Hallmark · dismissed F25 · the first column is pinned with position sticky and the region is focusable and labelled, so the row name stays in view while the evaluation columns scroll */
 /* Hallmark · dismissed 4 · the heading class was named h-card and matched the nested card check; renamed h-item, no card sits in the card */
 @tailwind base;
@@ -902,7 +901,7 @@ svg {
 }
 
 .eval-table .pending {
-  color: var(--accent-light);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 12.5px;
   letter-spacing: 0.02em;
@@ -1024,11 +1023,24 @@ textarea.input {
   color: var(--danger);
 }
 
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .status-panel {
   border: 1px solid color-mix(in srgb, var(--accent-light) 35%, transparent);
   background: color-mix(in srgb, var(--accent) 32%, transparent);
   border-radius: 12px;
   padding: 16px 20px;
+}
+
+.status-panel-error {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
 }
 
 /* ------------------------------------------------------------------ */

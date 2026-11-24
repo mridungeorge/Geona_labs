@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DotGothic16, Inter } from "next/font/google";
 import Header from "@/components/Header";
-import { SITE } from "@/lib/config";
+import { SITE } from "@/src/config/site";
 import "./globals.css";
 
 const inter = Inter({

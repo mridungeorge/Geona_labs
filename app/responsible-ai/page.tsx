@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import VideoBackdrop from "@/components/VideoBackdrop";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/responsible-ai",
   title: "Responsible AI",
   description:
     "How Geona Labs works: evaluation before claims, visible gaps, human sign-off and local data by default.",
-  alternates: { canonical: "/responsible-ai" },
-};
+});
 
 const commitments = [
   {
     title: "Evaluation before claims",
-    body: "A model goes public with its evaluation, not before it. Where a number is not ready, the page shows a placeholder instead of an estimate.",
+    body: "A model goes public with its evaluation, not before it. Where a number is not ready, the page shows Pending instead of an estimate.",
   },
   {
     title: "Gaps stay visible",
@@ -29,7 +30,7 @@ const commitments = [
   },
   {
     title: "No invented proof",
-    body: "No logos, testimonials, uptime figures or benchmark scores appear on this site unless they are real and attributable. Placeholders are deliberate.",
+    body: "No logos, testimonials, uptime figures or benchmark scores appear on this site unless they are real and attributable. Gaps are deliberate.",
   },
   {
     title: "Security is part of the evaluation",
@@ -43,7 +44,7 @@ export default function ResponsibleAiPage() {
       <VideoBackdrop variant="inner" />
 
       <main id="main">
-        <section className="section-tight pt-12 md:pt-16">
+        <section className="section-tight !pb-[clamp(56px,8vw,120px)] pt-12 md:pt-16">
           <div className="container-lab">
             <h1 className="display h-page">
               The rules the lab works under.
@@ -65,7 +66,7 @@ export default function ResponsibleAiPage() {
                       <span className="mono text-[var(--muted)]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <h2 className="text-[15px] font-medium text-white">
+                      <h2 className="text-[18px] font-medium text-white">
                         {item.title}
                       </h2>
                     </div>
@@ -76,9 +77,6 @@ export default function ResponsibleAiPage() {
                 </Reveal>
               ))}
             </div>
-            <p className="mt-6 max-w-[760px] text-[12px] leading-relaxed text-[var(--muted)]">
-              [RESPONSIBLE AI POLICY TO BE REVIEWED BEFORE LAUNCH]
-            </p>
           </div>
         </section>
       </main>

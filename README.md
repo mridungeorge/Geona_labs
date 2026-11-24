@@ -7,8 +7,9 @@ pages, a facts-only content model, and a motion system that degrades cleanly whe
 the visitor asks for reduced motion.
 
 No invented customers, logos, benchmarks, uptime figures or testimonials. Every
-unknown value is rendered as a visible `[SQUARE BRACKET]` placeholder and listed
-in [Before launch](#before-launch).
+unknown value is `null` in `src/config/site.ts` (or `data/eval-results.json`) and
+the element that would show it is hidden. Values still to supply are listed in
+[Before launch](#before-launch).
 
 ---
 
@@ -54,33 +55,37 @@ npm run typecheck  # tsc --noEmit
    ```
 
    This drives canonical URLs, Open Graph images, `sitemap.xml` and `robots.txt`.
-   Without it the site falls back to `http://localhost:3000` — deliberately, so no
-   domain is invented anywhere in the code.
+   Without it the site falls back to `https://geona-beta.vercel.app`.
+   Also set the contact-form variables from `.env.example`:
+   `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
 4. Deploy, then attach the domain under **Settings → Domains** and update
    `NEXT_PUBLIC_SITE_URL` to the final origin so metadata and the sitemap match.
 
-No database, API routes, analytics or third-party scripts are included.
+One API route (`app/api/contact/route.ts`) sends the contact form through Resend.
+It validates with zod, has a honeypot field, and rate-limits per IP in memory (per
+serverless instance; use a shared store if the form is abused). No database,
+analytics or third-party scripts are included.
 
 ---
 
 ## Where the content lives
 
-`lib/config.ts` is the single source of truth. Nothing factual is hard-coded in a
+`src/config/site.ts` is the single source of truth (evaluation numbers: `data/eval-results.json`; updates: `posts/*.mdx`, `draft: false` to publish). Nothing factual is hard-coded in a
 component. Change it there and every page follows:
 
 - `SITE` — name, tagline, description, location, fallback URL
 - `VIDEO_SRC` — the background film (one constant)
 - `NAV` — the three primary links
-- `STATS` — the four true counts (6 tracks / 3 products / 2 live / 7B in training)
+- `STATS` — derived from `TRACKS`, `PRODUCTS` and `MODEL.paramsB`, so counts cannot drift
 - `TRACKS` — six research tracks: question, first public output, status
 - `MODEL` — ISM Control Mapper facts, ticker lines, evaluation table
-- `PAPERS` — reports and protocols, all with `[DATE]`
+- `PAPERS` — reports and protocols; `date: null` hides the date
 - `PRODUCTS` — CareCert, Carbonly, Exilink
 - `ENGAGEMENTS`, `CONTACT`, `FOOTER_LINKS`
 
 ### Swapping the background video
 
-Replace the URL in `VIDEO_SRC` (`lib/config.ts`). Nothing else references it.
+Replace the URL in `VIDEO_SRC` (`src/config/site.ts`). Nothing else references it.
 
 The video is lazy: it is mounted only after `window.load` plus
 `requestIdleCallback`, so it never competes with fonts, JS or the LCP element.
@@ -221,19 +226,17 @@ Each of these was a deliberate call, not an oversight:
       font is not shipped. If you want it to render for every visitor, buy the
       commercial licence and self-host the `.woff2`; otherwise delete it from the
       stack and let DotGothic16 carry the design (OFL, already bundled).
-- [ ] **Replace every placeholder.** Search the repo for `[`:
-      `[YOUR EMAIL]`, `[SECURITY EMAIL]`, `[ABN once registered]`,
-      `[LINKEDIN URL]`, `[GITHUB URL]`, `[HUGGING FACE URL]`,
-      `[YOUR PRICING MODEL]`, `[TO BE CONFIRMED]` (model licence),
-      `[RESPONSE TIME]`, `[YEAR]`, every `[DATE]` on reports and tracks, and every
-      `[PENDING]` evaluation figure.
+- [ ] **Supply the unknown values** (all `null` today, hidden until set):
+      `CONTACT.email`, `CONTACT.security`, `CONTACT.abn`, `CONTACT.responseTime`,
+      LinkedIn `href`, CareCert `pricing`, model licence (`MODEL.facts`), `PAPERS`
+      dates, `data/eval-results.json` numbers plus `evalSet`/`method`/`runDate`,
+      and confirm the `ABOUT` copy and name.
+- [ ] **Set the contact-form env vars** (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`,
+      `CONTACT_FROM_EMAIL`) in Vercel and verify the sender domain in Resend.
 - [ ] **Confirm the CareCert data-handling line** — “Sydney region; no participant
       data by design” is a factual claim about a live product and must be verified
       before publishing.
 - [ ] **Confirm the product one-liners** for Carbonly and Exilink against what the
       products actually do today.
-- [ ] **Decide on the contact form.** It validates and then says “Not connected
-      yet. Nothing was sent.” Wire it to a form endpoint, or replace it with a
-      `mailto:` link, so the page never implies a message was delivered.
 - [ ] **Set `NEXT_PUBLIC_SITE_URL`** in Vercel (see above) and re-check
       `/sitemap.xml`, `/robots.txt` and the Open Graph card.

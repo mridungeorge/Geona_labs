@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { STATS, type Stat } from "@/lib/config";
+import { STATS, type Stat } from "@/src/config/site";
 import { useCountUp } from "@/lib/hooks";
 import { EASE } from "@/lib/motion";
 
@@ -34,21 +34,14 @@ function StatCell({
         {stat.glyph}
       </span>
       <span className="mt-3 flex items-baseline gap-0.5">
-        <span
-          className="display text-[clamp(30px,3.1vw,42px)] leading-none tabular-nums"
-          aria-hidden="true"
-        >
+        <span className="display text-[clamp(40px,4.4vw,64px)] leading-none tabular-nums">
           {value}
         </span>
         {stat.suffix ? (
-          <span
-            className="display text-[clamp(16px,1.6vw,21px)] leading-none text-muted"
-            aria-hidden="true"
-          >
+          <span className="display text-[clamp(20px,2.2vw,30px)] leading-none text-muted">
             {stat.suffix}
           </span>
         ) : null}
-        <span className="sr-only">{`${stat.value}${stat.suffix ?? ""}`}</span>
       </span>
       <span className="mt-2 block text-[12.5px] leading-snug text-[var(--muted)]">
         {stat.label}

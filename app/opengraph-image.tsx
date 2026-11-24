@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { SITE } from "@/lib/config";
+import { SITE } from "@/src/config/site";
 
 export const alt =
   "Geona Labs — applied AI research, proven on the ground.";

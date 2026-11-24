@@ -1,8 +1,13 @@
+import evalData from "@/data/eval-results.json";
+
 /**
- * Single source of truth for every fact, link and placeholder on the site.
- * Nothing here may be invented at render time. Anything unknown is written as
- * a visible square-bracket placeholder and listed in README "Before launch".
+ * Single source of truth for every fact and link on the site.
+ * Nothing here may be invented. Anything unknown is `null`, and the UI hides
+ * the element that would show it. Values still to be supplied are listed in
+ * README "Before launch".
  */
+
+export const DEFAULT_SITE_URL = "https://geona-beta.vercel.app";
 
 export const SITE = {
   name: "Geona Labs",
@@ -11,10 +16,9 @@ export const SITE = {
   description:
     "Geona Labs researches, fine-tunes and evaluates local AI for Australia's regulated industries, then ships it as products you can check.",
   location: "Melbourne, Australia",
-  /** Set NEXT_PUBLIC_SITE_URL on Vercel. Falls back to localhost so no domain is invented. */
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  /** Set NEXT_PUBLIC_SITE_URL on Vercel; trailing slash stripped. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, ""),
   locale: "en_AU",
-  founded: "[YEAR]",
 } as const;
 
 /** Swap the background film by changing this one constant. */
@@ -34,12 +38,7 @@ export type Stat = {
   label: string;
 };
 
-export const STATS: Stat[] = [
-  { glyph: "#", value: 6, label: "Research tracks" },
-  { glyph: "*", value: 3, label: "Products" },
-  { glyph: ">", value: 2, label: "Live today" },
-  { glyph: "<", value: 7, suffix: "B", label: "Parameter model in training" },
-];
+/** Derived at the bottom of this file from TRACKS, PRODUCTS and MODEL. */
 
 export const PILL_ROW = {
   avatars: ["C", "B", "E"],
@@ -70,7 +69,7 @@ export const TRACKS: Track[] = [
     question:
       "Can a 7B model learn the vocabulary and the judgement of a regulated domain well enough to be useful to a practitioner?",
     output:
-      "ISM Control Mapper — Qwen2.5-7B with QLoRA. Model card and evaluation on [DATE].",
+      "ISM Control Mapper — Qwen2.5-7B with QLoRA. Model card and evaluation to follow.",
     status: "In progress",
   },
   {
@@ -80,7 +79,7 @@ export const TRACKS: Track[] = [
     question:
       "How do you show that a small local model is right often enough to rely on, and know exactly where it is wrong?",
     output:
-      "An open evaluation harness and a per-task results table. Scores: [PENDING].",
+      "An open evaluation harness and a per-task results table.",
     status: "In progress",
   },
   {
@@ -90,7 +89,7 @@ export const TRACKS: Track[] = [
     question:
       "What does a regulated workload cost to run end to end inside Australia, on hardware a mid-sized organisation already owns?",
     output:
-      "A reference deployment note and a cost per 1,000 findings: [PENDING].",
+      "A reference deployment note and a cost per 1,000 findings.",
     status: "Planned",
   },
   {
@@ -100,7 +99,7 @@ export const TRACKS: Track[] = [
     question:
       "Where does an agent stop being useful and start being a liability in a workflow that ends in a signature?",
     output:
-      "A bounded agent pattern with human sign-off recorded at the control-mapping step. Write-up: [DATE].",
+      "A bounded agent pattern with human sign-off recorded at the control-mapping step.",
     status: "Planned",
   },
   {
@@ -110,7 +109,7 @@ export const TRACKS: Track[] = [
     question:
       "Can retrieval over the ISM and its supporting guidance keep a 7B model grounded, or does it only make a wrong answer sound sourced?",
     output:
-      "A grounded-in-source score for the ISM Control Mapper. Value: [PENDING].",
+      "A grounded-in-source score for the ISM Control Mapper.",
     status: "Planned",
   },
   {
@@ -120,43 +119,46 @@ export const TRACKS: Track[] = [
     question:
       "What does an attacker actually do to a locally hosted model, and which of those attacks change a compliance decision?",
     output:
-      "A threat model for on-premise inference, mapped to the ISM. Publication: [DATE].",
+      "A threat model for on-premise inference, mapped to the ISM.",
     status: "Planned",
   },
 ];
 
+export type EvalValue = string | number | null;
+export type EvalResults = {
+  caption: string;
+  columns: string[];
+  rows: { model: string; values: EvalValue[] }[];
+  /** Optional run details; each is hidden while null. */
+  evalSet: string | null;
+  method: string | null;
+  runDate: string | null;
+  footnote: string;
+};
+
 export const MODEL = {
   name: "ISM Control Mapper",
+  /** Parameter count in billions; feeds the home-page stat. */
+  paramsB: 7,
   headline: "The first model out of the lab.",
+  /** Short line for the home hero. */
+  blurb: "Maps security findings to Australian ISM controls.",
   summary:
     "A 7B model fine-tuned to map security findings to Australian ISM controls. Built to run on the kind of hardware an Australian organisation can actually hold, not a datacentre it has to trust someone else with.",
   facts: [
     { label: "Base model", value: "Qwen2.5-7B" },
     { label: "Method", value: "QLoRA" },
     { label: "Training hardware", value: "Kaggle 2× T4" },
-    { label: "Licence", value: "[TO BE CONFIRMED]" },
+    /** Set when the licence is confirmed; the row is hidden while null. */
+    { label: "Licence", value: null as string | null },
   ],
   ticker: [
     "base     Qwen2.5-7B",
     "method   QLoRA",
-    "status   training · eval [PENDING]",
+    "status   training · eval pending",
   ],
-  eval: {
-    caption:
-      "Every number below is unset. Nothing is published until the harness and the held-out set are frozen.",
-    columns: [
-      "Control-match accuracy",
-      "Grounded in source",
-      "Cost per 1,000 findings",
-    ],
-    rows: [
-      { model: "ISM Control Mapper 7B, local", values: ["[PENDING]", "[PENDING]", "[PENDING]"] },
-      { model: "Base Qwen2.5-7B, no fine-tune", values: ["[PENDING]", "[PENDING]", "[PENDING]"] },
-      { model: "Frontier baseline", values: ["[PENDING]", "[PENDING]", "[PENDING]"] },
-    ],
-    footnote:
-      "Eval set, scoring method and run date: [PENDING]. The frontier baseline is a hosted model used only as a reference point, not as a component of any product.",
-  },
+  /** Numbers live in data/eval-results.json. */
+  eval: evalData as EvalResults,
 } as const;
 
 export const PAPERS = [
@@ -165,7 +167,7 @@ export const PAPERS = [
     title:
       "ISM Control Mapper: QLoRA fine-tuning of Qwen2.5-7B for Australian ISM control mapping",
     kind: "Technical report 01",
-    date: "[DATE]",
+    date: null as string | null,
     status: "In preparation",
   },
   {
@@ -173,10 +175,10 @@ export const PAPERS = [
     title:
       "Evaluation protocol v0.1: scoring control match, grounding and cost for small local models",
     kind: "Evaluation protocol",
-    date: "[DATE]",
+    date: null as string | null,
     status: "Drafting",
   },
-] as const;
+];
 
 /* ------------------------------------------------------------------ */
 /* Products                                                            */
@@ -193,7 +195,9 @@ export type Product = {
   researchHref?: string;
   researchLabel?: string;
   dataHandling?: string;
-  pricing?: string;
+  /** One line for cards on the home page. */
+  tagline: string;
+  pricing?: string | null;
   cta?: string;
 };
 
@@ -204,14 +208,15 @@ export const PRODUCTS: Product[] = [
     status: "Live",
     flagship: true,
     href: "https://ndiscert.vercel.app/",
+    tagline: "Compliance evidence for NDIS providers.",
     summary:
       "The flagship. CareCert is the lab's compliance product for NDIS providers, and the first place the research meets a real workflow.",
     audience:
       "NDIS providers preparing for registration, audit and the evidence that sits between them.",
     researchHref: "/research#evaluation-and-verification",
-    researchLabel: "Research behind CareCert: evaluation and verification",
+    researchLabel: "The research behind CareCert",
     dataHandling: "Sydney region; no participant data by design.",
-    pricing: "[YOUR PRICING MODEL]",
+    pricing: null,
     cta: "Open CareCert",
   },
   {
@@ -219,6 +224,7 @@ export const PRODUCTS: Product[] = [
     name: "Carbonly",
     status: "Live",
     href: "https://carbonly-five.vercel.app/",
+    tagline: "Carbon measurement and reporting for Australian organisations.",
     summary:
       "Carbon measurement and reporting, built on the same local-model approach the lab uses everywhere else.",
     audience:
@@ -228,10 +234,11 @@ export const PRODUCTS: Product[] = [
     id: "exilink",
     name: "Exilink",
     status: "Research preview",
+    tagline: "A research preview that tests an idea in public.",
     summary:
       "A research preview, not something you can buy. It exists to test an idea in public and will change shape.",
     audience:
-      "Researchers and design partners who want to break it early. Access: [PENDING].",
+      "Researchers and design partners who want to break it early.",
   },
 ];
 
@@ -261,18 +268,48 @@ export const ENGAGEMENTS = [
 ] as const;
 
 export const CONTACT = {
-  email: "[YOUR EMAIL]",
+  /** Public inbox. null hides it. The form delivers to CONTACT_TO_EMAIL (env). */
+  email: null as string | null,
+  /** Only entries with an href are rendered. */
   links: [
-    { label: "LinkedIn", value: "[LINKEDIN URL]", href: null },
-    { label: "GitHub", value: "[GITHUB URL]", href: null },
-    { label: "Hugging Face", value: "[HUGGING FACE URL]", href: null },
+    { label: "LinkedIn", href: null as string | null },
+    { label: "GitHub", href: "https://github.com/mridungeorge" },
+    { label: "Hugging Face", href: "https://huggingface.co/GeMri98" },
   ],
-  security: "[SECURITY EMAIL]",
-  abn: "[ABN once registered]",
-  responseTime: "[RESPONSE TIME]",
+  security: null as string | null,
+  abn: null as string | null,
+  responseTime: null as string | null,
+};
+
+export const ABOUT = {
+  heading: "About the lab",
+  name: "George Mridun",
+  body: "Geona Labs is an applied AI research lab in Melbourne. It studies whether small, local models can do regulated work, publishes how they are evaluated, and ships what survives as products.",
+  portfolio: { label: "georgemridun.dev", href: "https://georgemridun.dev" },
 } as const;
 
 export const FOOTER_LINKS = [
   { href: "/privacy", label: "Privacy" },
   { href: "/responsible-ai", label: "Responsible AI" },
 ] as const;
+
+/* ------------------------------------------------------------------ */
+/* Derived facts: counts come from the data above, so they cannot drift */
+/* ------------------------------------------------------------------ */
+
+const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+export const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
+
+export const COUNTS = {
+  tracks: TRACKS.length,
+  tracksInProgress: TRACKS.filter((t) => t.status === "In progress").length,
+  products: PRODUCTS.length,
+  live: PRODUCTS.filter((p) => p.status === "Live").length,
+};
+
+export const STATS: Stat[] = [
+  { glyph: "#", value: COUNTS.tracks, label: "Research tracks" },
+  { glyph: "*", value: COUNTS.products, label: "Products" },
+  { glyph: ">", value: COUNTS.live, label: "Live today" },
+  { glyph: "<", value: MODEL.paramsB, suffix: "B", label: "Parameter model in training" },
+];

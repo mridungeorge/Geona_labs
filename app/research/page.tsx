@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Footer from "@/components/Footer";
 import ModelCard from "@/components/ModelCard";
 import Reveal from "@/components/Reveal";
 import ScrollFX from "@/components/ScrollFX";
 import TrackList from "@/components/TrackList";
 import VideoBackdrop from "@/components/VideoBackdrop";
-import { PAPERS } from "@/lib/config";
+import { getPublishedPosts } from "@/lib/posts";
+import { COUNTS, PAPERS, numberWord } from "@/src/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/research",
   title: "Research",
   description:
-    "Six research tracks on small, local models doing regulated work: domain fine-tuning, evaluation, sovereign inference, agentic systems, retrieval for regulation and AI security.",
-  alternates: { canonical: "/research" },
-};
+    `${numberWord(COUNTS.tracks)} research tracks on small, local models doing regulated work: domain fine-tuning, evaluation, sovereign inference, agentic systems, retrieval for regulation and AI security.`,
+});
 
 export default function ResearchPage() {
+  const posts = getPublishedPosts();
+  const planned = COUNTS.tracks - COUNTS.tracksInProgress;
+
   return (
     <>
       <VideoBackdrop variant="inner" />
@@ -28,9 +33,11 @@ export default function ResearchPage() {
             </h1>
 
             <p className="lede mt-7">
-              Six tracks. Each one has a question we can answer in public and a
-              first output we can show you. Two are running now; four are
-              planned in the order we would take them.
+              {numberWord(COUNTS.tracks)} tracks. Each one has a question we can
+              answer in public and a first output we can show you.{" "}
+              {numberWord(COUNTS.tracksInProgress)} are running now;{" "}
+              {numberWord(planned).toLowerCase()} are planned in the order we
+              would take them.
             </p>
           </div>
         </section>
@@ -43,7 +50,7 @@ export default function ResearchPage() {
                   id="tracks-heading"
                   className="text-[13px] font-medium text-white"
                 >
-                  The six tracks
+                  The {numberWord(COUNTS.tracks).toLowerCase()} tracks
                 </h2>
                 <span className="text-[12px] text-[var(--muted)]">
                   Status is reviewed before each report
@@ -90,10 +97,14 @@ export default function ResearchPage() {
                       {paper.title}
                     </h3>
                     <span className="flex items-baseline gap-3 text-[12.5px] text-[var(--muted)] md:justify-self-end">
-                      <span>{paper.date}</span>
-                      <span aria-hidden="true" className="text-white/20">
-                        /
-                      </span>
+                      {paper.date ? (
+                        <>
+                          <span>{paper.date}</span>
+                          <span aria-hidden="true" className="text-white/20">
+                            /
+                          </span>
+                        </>
+                      ) : null}
                       <span>{paper.status}</span>
                     </span>
                   </article>
@@ -105,6 +116,46 @@ export default function ResearchPage() {
               Nothing here is published yet. Dates are set when a report passes
               internal review, not before.
             </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="updates-heading" className="section-tight pt-0">
+          <div className="container-lab">
+            <Reveal>
+              <h2 id="updates-heading" className="display h-section mb-6">
+                Latest updates
+              </h2>
+            </Reveal>
+
+            {posts.length === 0 ? (
+              <p className="border-t border-[color:var(--line)] pt-5 text-[14px] leading-relaxed text-[var(--muted)]">
+                No updates published yet. Write-ups appear here when they are
+                ready.
+              </p>
+            ) : (
+              <ul className="border-t border-[color:var(--line)]">
+                {posts.map((post) => (
+                  <li
+                    key={post.slug}
+                    className="border-b border-[color:var(--line)] py-6"
+                  >
+                    <h3 className="text-[15px] font-normal leading-relaxed text-white">
+                      {post.title}
+                    </h3>
+                    {post.summary ? (
+                      <p className="mt-2 max-w-[60ch] text-[14px] leading-relaxed text-white/70">
+                        {post.summary}
+                      </p>
+                    ) : null}
+                    {post.date ? (
+                      <p className="mt-2 text-[12.5px] text-[var(--muted)]">
+                        {post.date}
+                      </p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
       </main>

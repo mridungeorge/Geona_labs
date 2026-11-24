@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CONTACT, ENGAGEMENTS } from "@/lib/config";
+import { CONTACT, ENGAGEMENTS } from "@/src/config/site";
 import { EASE } from "@/lib/motion";
 
 type Values = {
@@ -14,6 +14,7 @@ type Values = {
 };
 
 type Errors = Partial<Record<keyof Values, string>>;
+type Status = "idle" | "sending" | "success" | "error";
 
 const empty: Values = {
   name: "",
@@ -28,7 +29,8 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export default function ContactForm() {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors>({});
-  const [checked, setChecked] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const reduced = useReducedMotion();
 
@@ -40,7 +42,7 @@ export default function ContactForm() {
       delete next[key];
       return next;
     });
-    if (checked) setChecked(false);
+    if (status === "success" || status === "error") setStatus("idle");
   };
 
   const validate = (): Errors => {
@@ -57,19 +59,62 @@ export default function ContactForm() {
     return next;
   };
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const focusFirstInvalid = () =>
+    requestAnimationFrame(() => {
+      formRef.current
+        ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+        ?.focus();
+    });
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (status === "sending") return;
+
     const next = validate();
     setErrors(next);
     if (Object.keys(next).length > 0) {
-      setChecked(false);
-      requestAnimationFrame(() => {
-        const first = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
-        first?.focus();
-      });
+      setStatus("idle");
+      focusFirstInvalid();
       return;
     }
-    setChecked(true);
+
+    const honeypot =
+      new FormData(event.currentTarget).get("website")?.toString() ?? "";
+
+    setStatus("sending");
+    setErrorMessage("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, website: honeypot }),
+      });
+      const result = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        fields?: Errors;
+      };
+
+      if (response.ok) {
+        setValues(empty);
+        setStatus("success");
+        return;
+      }
+      if (response.status === 422 && result.fields) {
+        setErrors(result.fields);
+        setStatus("idle");
+        focusFirstInvalid();
+        return;
+      }
+      setErrorMessage(
+        result.error ?? "We could not send your message. Please try again.",
+      );
+      setStatus("error");
+    } catch {
+      setErrorMessage(
+        "We could not reach the server. Check your connection and try again.",
+      );
+      setStatus("error");
+    }
   };
 
   const fieldError = (key: keyof Values) =>
@@ -81,6 +126,18 @@ export default function ContactForm() {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+      <div className="hp-field" aria-hidden="true">
+        <label htmlFor="website">Leave this field empty</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="field">
           <label htmlFor="name">
@@ -170,44 +227,74 @@ export default function ContactForm() {
           placeholder="The workflow, the data you can and cannot move, and what a good result looks like."
         />
         <span id="message-hint" className="hint">
-          Please do not paste sensitive or personal data. This form is not live yet.
+          Please do not paste sensitive or personal data.
         </span>
         {fieldError("message")}
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="cta-glow">
-          Send message
+        <button
+          type="submit"
+          className="cta-glow"
+          disabled={status === "sending"}
+          aria-busy={status === "sending"}
+        >
+          {status === "sending" ? "Sending…" : "Send message"}
         </button>
-        <span className="text-[12px] text-[var(--muted)]">
-          Browser-only validation. Nothing leaves this page.
-        </span>
       </div>
 
-      <AnimatePresence>
-        {checked ? (
-          <motion.div
-            className="status-panel"
-            role="status"
-            aria-live="polite"
-            initial={reduced ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: EASE }}
-          >
-            <p className="text-[14.5px] font-medium text-white">
-              Not connected yet. Nothing was sent.
-            </p>
-            <p className="mt-2 text-[13px] leading-relaxed text-[var(--accent-light)]">
-              The form validates in your browser and stops there: there is no
-              backend, no email service and no storage. When an inbox is
-              published, send the same details to{" "}
-              <span className="placeholder">{CONTACT.email}</span> and we will
-              reply within {CONTACT.responseTime}.
-            </p>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      <div aria-live="polite">
+        <AnimatePresence>
+          {status === "success" ? (
+            <motion.div
+              key="success"
+              className="status-panel"
+              role="status"
+              initial={reduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: EASE }}
+            >
+              <p className="text-[14.5px] font-medium text-white">
+                Message sent. Thank you.
+              </p>
+              <p className="mt-2 text-[13px] leading-relaxed text-[var(--accent-light)]">
+                {CONTACT.responseTime
+                  ? `We will reply within ${CONTACT.responseTime}.`
+                  : "We will reply to the email address you gave."}
+              </p>
+            </motion.div>
+          ) : null}
+          {status === "error" ? (
+            <motion.div
+              key="error"
+              className="status-panel status-panel-error"
+              role="alert"
+              initial={reduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: EASE }}
+            >
+              <p className="text-[14.5px] font-medium text-white">
+                Message not sent.
+              </p>
+              <p className="mt-2 text-[13px] leading-relaxed text-white/80">
+                {errorMessage}
+                {CONTACT.email ? (
+                  <>
+                    {" "}
+                    You can also email{" "}
+                    <a href={`mailto:${CONTACT.email}`} className="underline">
+                      {CONTACT.email}
+                    </a>
+                    .
+                  </>
+                ) : null}
+              </p>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+      </div>
     </form>
   );
 }

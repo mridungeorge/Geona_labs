@@ -1,26 +1,39 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import { pageMetadata } from "@/lib/metadata";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import ScrollFX from "@/components/ScrollFX";
 import VideoBackdrop from "@/components/VideoBackdrop";
-import { CONTACT, ENGAGEMENTS, SITE } from "@/lib/config";
+import { CONTACT, ENGAGEMENTS, SITE } from "@/src/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/contact",
   title: "Contact",
   description:
     "Three ways to work with Geona Labs: a private AI pilot, a fine-tune and evaluation, or an AI security assessment.",
-  alternates: { canonical: "/contact" },
-};
+});
 
 export default function ContactPage() {
+  const elsewhere = [
+    ...(CONTACT.email
+      ? [{ label: "Email", text: CONTACT.email, href: `mailto:${CONTACT.email}`, external: false }]
+      : []),
+    ...CONTACT.links.flatMap((link) =>
+      link.href ? [{ label: link.label, text: link.href.replace(/^https?:\/\//, ""), href: link.href, external: true }] : [],
+    ),
+    ...(CONTACT.security
+      ? [{ label: "Security", text: CONTACT.security, href: `mailto:${CONTACT.security}`, external: false }]
+      : []),
+  ];
+
   return (
     <>
       <VideoBackdrop variant="inner" />
       <ScrollFX />
 
       <main id="main">
-        <section className="section-tight pt-12 md:pt-16">
+        <section className="section-tight !pb-[clamp(56px,8vw,120px)] pt-12 md:pt-16">
           <div className="container-lab" data-hero-parallax>
             <h1 className="display h-page">Work with us</h1>
             <p className="lede mt-7">
@@ -35,7 +48,7 @@ export default function ContactPage() {
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-16">
               <div>
                 <Reveal>
-                  <h2 className="text-[13px] font-medium text-white">
+                  <h2 className="display text-[clamp(24px,2.6vw,32px)]">
                     Engagements
                   </h2>
                 </Reveal>
@@ -62,42 +75,32 @@ export default function ContactPage() {
 
                 <Reveal delay={0.12}>
                   <div className="mt-8">
-                    <h2 className="text-[13px] font-medium text-white">
+                    <h2 className="display text-[clamp(24px,2.6vw,32px)]">
                       Elsewhere
                     </h2>
                     <dl className="mt-4 border-t border-[color:var(--line)]">
-                      <div className="grid gap-1 border-b border-[color:var(--line)] py-3 sm:grid-cols-[140px_minmax(0,1fr)] sm:items-baseline">
-                        <dt className="text-[12px] text-[var(--muted)]">Email</dt>
-                        <dd className="text-[13.5px]">
-                          <span className="placeholder">{CONTACT.email}</span>
-                        </dd>
-                      </div>
-                      {CONTACT.links.map((link) => (
+                      {elsewhere.map((item) => (
                         <div
-                          key={link.label}
-                          className="grid gap-1 border-b border-[color:var(--line)] py-3 sm:grid-cols-[140px_minmax(0,1fr)] sm:items-baseline"
+                          key={item.label}
+                          className="grid gap-1 border-b border-[color:var(--line)] py-3 last:border-b-0 sm:grid-cols-[140px_minmax(0,1fr)] sm:items-baseline"
                         >
                           <dt className="text-[12px] text-[var(--muted)]">
-                            {link.label}
+                            {item.label}
                           </dt>
                           <dd className="text-[13.5px]">
-                            <span className="placeholder">{link.value}</span>
+                            <a
+                              href={item.href}
+                              className="link-arrow"
+                              {...(item.external
+                                ? { target: "_blank", rel: "noopener noreferrer" }
+                                : {})}
+                            >
+                              {item.text}
+                            </a>
                           </dd>
                         </div>
                       ))}
-                      <div className="grid gap-1 py-3 sm:grid-cols-[140px_minmax(0,1fr)] sm:items-baseline">
-                        <dt className="text-[12px] text-[var(--muted)]">
-                          Security
-                        </dt>
-                        <dd className="text-[13.5px]">
-                          <span className="placeholder">{CONTACT.security}</span>
-                        </dd>
-                      </div>
                     </dl>
-                    <p className="mt-3 text-[12px] leading-relaxed text-[var(--muted)]">
-                      Profile links and the inbox are not published yet. They are
-                      marked rather than faked.
-                    </p>
                   </div>
                 </Reveal>
               </div>
@@ -108,8 +111,10 @@ export default function ContactPage() {
                     Send a short brief
                   </h2>
                   <p className="mt-2 text-[13px] leading-relaxed text-[var(--muted)]">
-                    Name, email and what you are working on. Typical reply time:{" "}
-                    {CONTACT.responseTime}.
+                    Name, email and what you are working on.
+                    {CONTACT.responseTime
+                      ? ` Typical reply time: ${CONTACT.responseTime}.`
+                      : ""}
                   </p>
                   <div className="mt-6">
                     <ContactForm />

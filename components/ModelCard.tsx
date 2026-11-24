@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { MODEL } from "@/lib/config";
+import { MODEL } from "@/src/config/site";
 import { useTypewriter } from "@/lib/hooks";
 import { EASE } from "@/lib/motion";
 import StatusBadge from "./StatusBadge";
@@ -11,6 +11,12 @@ export default function ModelCard() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
   const reduced = useReducedMotion();
+  const { evalSet, method, runDate } = MODEL.eval;
+  const runDetails = [
+    evalSet && `Eval set: ${evalSet}`,
+    method && `Scoring: ${method}`,
+    runDate && `Run: ${runDate}`,
+  ].filter((part): part is string => Boolean(part));
   const { rows, typingLine, done } = useTypewriter(MODEL.ticker, inView);
 
   return (
@@ -32,7 +38,8 @@ export default function ModelCard() {
       </p>
 
       <dl className="facts-grid mt-8">
-        {MODEL.facts.map((fact) => (
+        {MODEL.facts.map((fact) =>
+          fact.value ? (
           <div key={fact.label} className="fact">
             <dt className="text-[11.5px] leading-none text-[var(--muted)]">
               {fact.label}
@@ -41,7 +48,8 @@ export default function ModelCard() {
               {fact.value}
             </dd>
           </div>
-        ))}
+          ) : null,
+        )}
       </dl>
 
       <div className="mt-6">
@@ -101,8 +109,11 @@ export default function ModelCard() {
                 >
                   <th scope="row">{row.model}</th>
                   {row.values.map((value, valueIndex) => (
-                    <td key={`${row.model}-${valueIndex}`} className="pending">
-                      {value}
+                    <td
+                      key={`${row.model}-${valueIndex}`}
+                      className={value === null ? "pending" : undefined}
+                    >
+                      {value === null ? "Pending" : value}
                     </td>
                   ))}
                 </motion.tr>
@@ -110,7 +121,12 @@ export default function ModelCard() {
             </tbody>
           </table>
         </div>
-        <p className="mt-4 max-w-[80ch] text-[12px] leading-relaxed text-[var(--muted)]">
+        {runDetails.length > 0 ? (
+          <p className="mt-4 max-w-[80ch] text-[12px] leading-relaxed text-[var(--muted)]">
+            {runDetails.join(" · ")}
+          </p>
+        ) : null}
+        <p className="mt-2 max-w-[80ch] text-[12px] leading-relaxed text-[var(--muted)]">
           {MODEL.eval.footnote}
         </p>
       </div>

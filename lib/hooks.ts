@@ -38,7 +38,9 @@ export function connection(): Connection | undefined {
 }
 
 export function useCountUp(target: number, active: boolean, duration = 1500) {
-  const [value, setValue] = useState(0);
+  // Start at the final value so server-rendered HTML and no-JS readers see the
+  // real number; the animation restarts from 0 once the element is in view.
+  const [value, setValue] = useState(target);
   const reduced = useReducedMotionSafe();
   const started = useRef(false);
 
@@ -49,6 +51,7 @@ export function useCountUp(target: number, active: boolean, duration = 1500) {
       return;
     }
     started.current = true;
+    setValue(0);
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {

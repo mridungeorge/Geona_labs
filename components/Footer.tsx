@@ -1,6 +1,6 @@
 import Link from "next/link";
 import LabMark from "./LabMark";
-import { CONTACT, FOOTER_LINKS, NAV, SITE } from "@/lib/config";
+import { CONTACT, FOOTER_LINKS, NAV, SITE } from "@/src/config/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -42,16 +42,18 @@ export default function Footer() {
             <ul className="flex flex-col">
               {FOOTER_LINKS.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="legal-link">
+                  <Link href={item.href} className="legal-link !text-[13px]">
                     {item.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <span className="legal-link cursor-default">
-                  Security contact: {CONTACT.security}
-                </span>
-              </li>
+              {CONTACT.security ? (
+                <li>
+                  <a href={`mailto:${CONTACT.security}`} className="legal-link !text-[13px]">
+                    Security contact: {CONTACT.security}
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </nav>
         </div>
@@ -60,7 +62,9 @@ export default function Footer() {
           <span className="text-[12px] text-[var(--muted)]">
             &copy; {year} {SITE.name}
           </span>
-          <span className="text-[12px] text-[var(--muted)]">{CONTACT.abn}</span>
+          {CONTACT.abn ? (
+            <span className="text-[12px] text-[var(--muted)]">ABN {CONTACT.abn}</span>
+          ) : null}
           <span className="text-[12px] text-[var(--muted)]">
             Built in Melbourne, Australia
           </span>

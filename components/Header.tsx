@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import LabMark from "./LabMark";
 import MobileMenu from "./MobileMenu";
-import { NAV } from "@/lib/config";
+import { NAV } from "@/src/config/site";
 import { EASE } from "@/lib/motion";
 
 export default function Header() {

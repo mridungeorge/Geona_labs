@@ -3,7 +3,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 import DotGrid from "./DotGrid";
 import MagneticButton from "./MagneticButton";
-import { PILL_ROW } from "@/lib/config";
+import StatusBadge from "./StatusBadge";
+import Link from "next/link";
+import { MODEL, SITE } from "@/src/config/site";
 import { EASE } from "@/lib/motion";
 
 export default function Hero() {
@@ -14,34 +16,19 @@ export default function Hero() {
       <DotGrid className="hidden md:block" />
 
       <div className="container-lab relative w-full">
-        <div className="max-w-[1040px]">
-          <motion.div
-            className="flex flex-wrap items-center gap-3"
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="min-w-0">
+          <motion.p
+            className="text-[14px] text-[var(--muted)]"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduced ? 0 : 0.8, ease: EASE, delay: reduced ? 0 : 0.05 }}
             data-reveal
           >
-            <div className="flex items-center" aria-hidden="true">
-              {PILL_ROW.avatars.map((letter, index) => (
-                <span
-                  key={letter}
-                  className="flex h-[34px] w-[34px] items-center justify-center rounded-full border-2 border-bg bg-pill text-[12px] text-text"
-                  style={{
-                    marginLeft: index === 0 ? 0 : -10,
-                    zIndex: PILL_ROW.avatars.length - index,
-                    fontFamily: "var(--font-display)",
-                  }}
-                >
-                  {letter}
-                </span>
-              ))}
-            </div>
-            <span className="sr-only">CareCert, Carbonly and Exilink.</span>
-            <span className="pill-ghost">{PILL_ROW.pill}</span>
-          </motion.div>
+            {SITE.location}
+          </motion.p>
 
-          <h1 id="hero-title" className="display h-hero mt-7 md:mt-9">
+          <h1 id="hero-title" className="display h-hero mt-7 !text-[clamp(38px,4.8vw,68px)] md:mt-9">
             <span className="block">
               <motion.span
                 className="block"
@@ -73,15 +60,58 @@ export default function Hero() {
             transition={{ duration: reduced ? 0 : 0.85, ease: EASE, delay: reduced ? 0 : 0.28 }}
             data-reveal
           >
-            The lab researches, fine-tunes and evaluates local AI for Australia&apos;s
-            regulated industries, then ships it as products you can check.
+            Local AI for Australia&apos;s regulated industries, built to be checked.
           </motion.p>
 
-          <div className="mt-9">
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <MagneticButton href="/research" className="cta-glow">
               Read our research
             </MagneticButton>
+            <Link href="#products" className="legal-link !text-[15px] !text-[var(--text)]">
+              See the products
+            </Link>
           </div>
+        </div>
+
+        <motion.aside
+          className="card min-w-0 p-6 md:p-7"
+          aria-label={`${MODEL.name}, the first model`}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduced ? 0 : 0.85, ease: EASE, delay: reduced ? 0 : 0.4 }}
+          data-reveal
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="display text-[clamp(22px,2.2vw,30px)]">{MODEL.name}</h2>
+            <StatusBadge status="In progress" />
+          </div>
+          <p className="mt-3 text-[14px] leading-relaxed text-[var(--muted)]">
+            {MODEL.headline} {MODEL.blurb}
+          </p>
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5">
+            {MODEL.facts.map((fact) =>
+              fact.value ? (
+                <div key={fact.label}>
+                  <dt className="text-[12px] text-[var(--muted)]">{fact.label}</dt>
+                  <dd className="mt-1.5 text-[15px] text-white">{fact.value}</dd>
+                </div>
+              ) : null,
+            )}
+            <div>
+              <dt className="text-[12px] text-[var(--muted)]">{MODEL.eval.columns[0]}</dt>
+              <dd className="mt-1.5 text-[15px] text-[var(--muted)]">
+                {MODEL.eval.rows[0].values[0] ?? "Pending"}
+              </dd>
+            </div>
+          </dl>
+          <div className="ticker mt-6" aria-hidden="true">
+            {MODEL.ticker.map((line) => (
+              <span key={line} className="ticker-line">
+                {line}
+              </span>
+            ))}
+          </div>
+        </motion.aside>
         </div>
       </div>
     </section>

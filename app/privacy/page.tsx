@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import VideoBackdrop from "@/components/VideoBackdrop";
-import { CONTACT } from "@/lib/config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy",
   description:
     "What this website collects, which is to say: no cookies, no analytics and no tracking.",
-  alternates: { canonical: "/privacy" },
-};
+});
 
 const points = [
   {
@@ -22,19 +22,19 @@ const points = [
   },
   {
     title: "The background film",
-    body: "The film is served from a third-party CDN, so that request discloses your IP address and user agent to the CDN operator in the ordinary way. [CDN OPERATOR AND LOG RETENTION TO BE CONFIRMED]",
+    body: "The film is served from a third-party CDN, so that request discloses your IP address and user agent to the CDN operator in the ordinary way.",
   },
   {
     title: "Hosting logs",
-    body: "The hosting provider may keep standard request logs. [HOST AND RETENTION PERIOD TO BE CONFIRMED]",
+    body: "The hosting provider may keep standard request logs.",
   },
   {
     title: "The contact form",
-    body: "The form on the contact page validates in your browser and submits nowhere. Nothing is transmitted or stored. Do not paste sensitive or personal information into it.",
+    body: "Your name, email address, organisation and message are sent to this site\u2019s server and forwarded by email through Resend to the lab\u2019s inbox. The site does not store them in a database. Your IP address is held in server memory briefly to limit repeated submissions. Do not paste sensitive or personal information into the form.",
   },
   {
     title: "Email",
-    body: `If you email ${CONTACT.email}, your message is used to reply to you and for nothing else. [PRIVACY CONTACT AND RETENTION TO BE CONFIRMED]`,
+    body: "Messages you send us, by the form or by email, are used to reply to you and for nothing else.",
   },
 ];
 
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       <VideoBackdrop variant="inner" />
 
       <main id="main">
-        <section className="section-tight pt-12 md:pt-16">
+        <section className="section-tight !pb-[clamp(56px,8vw,120px)] pt-12 md:pt-16">
           <div className="container-lab">
             <h1 className="display h-page">
               What this site collects. Almost nothing.
@@ -62,10 +62,10 @@ export default function PrivacyPage() {
               {points.map((point, index) => (
                 <Reveal key={point.title} delay={index * 0.05}>
                   <div className="border-b border-[color:var(--line)] py-6">
-                    <h2 className="text-[15px] font-medium text-white">
+                    <h2 className="text-[18px] font-medium text-white">
                       {point.title}
                     </h2>
-                    <p className="mt-2 text-[14px] leading-relaxed text-white/70">
+                    <p className="mt-2 max-w-[68ch] text-[14px] leading-relaxed text-white/70">
                       {point.body}
                     </p>
                   </div>
@@ -73,8 +73,7 @@ export default function PrivacyPage() {
               ))}
             </div>
             <p className="mt-6 max-w-[760px] text-[12px] leading-relaxed text-[var(--muted)]">
-              This notice is a working draft and not legal advice. [PRIVACY POLICY
-              TO BE REVIEWED BEFORE LAUNCH]
+              This notice is a working draft and not legal advice.
             </p>
           </div>
         </section>

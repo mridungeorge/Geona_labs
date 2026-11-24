@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { VIDEO_SRC } from "@/lib/config";
+import { VIDEO_SRC } from "@/src/config/site";
 import { useReducedMotionSafe } from "@/lib/hooks";
 
 type WindowWithIdle = Window & {

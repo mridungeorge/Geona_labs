@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { TRACKS, type Track } from "@/lib/config";
+import { TRACKS, type Track } from "@/src/config/site";
 import { useCountUp } from "@/lib/hooks";
 import { EASE } from "@/lib/motion";
 import StatusBadge from "./StatusBadge";

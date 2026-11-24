@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { CONTACT, NAV } from "@/lib/config";
+import { CONTACT, NAV } from "@/src/config/site";
 import { EASE } from "@/lib/motion";
 
 type Props = { open: boolean; onClose: () => void };

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Product } from "@/lib/config";
+import type { Product } from "@/src/config/site";
 import StatusBadge from "./StatusBadge";
 
 type Props = { product: Product; featured?: boolean };
@@ -50,9 +50,9 @@ export default function ProductCard({ product, featured = false }: Props) {
             <dl>
               <DetailRow label="Who it is for">{product.audience}</DetailRow>
               <DetailRow label="Data handling">{product.dataHandling}</DetailRow>
-              <DetailRow label="Pricing">
-                <span className="placeholder">{product.pricing}</span>
-              </DetailRow>
+              {product.pricing ? (
+                <DetailRow label="Pricing">{product.pricing}</DetailRow>
+              ) : null}
             </dl>
             {product.href ? (
               <div className="mt-6">
