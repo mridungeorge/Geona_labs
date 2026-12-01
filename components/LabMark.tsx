@@ -4,8 +4,8 @@ type Props = {
 };
 
 /**
- * The lab mark: a G whose ring carries one measured arc in eucalyptus. Drawn on
- * a 48-unit grid; the ring does the work, so it stays legible at 16px.
+ * The lab mark: an R standing on a eucalyptus ground line. Drawn on
+ * a 48-unit grid; two strokes do the work, so it stays legible at 16px.
  */
 export default function LabMark({ size = 26, title }: Props) {
   return (
@@ -20,13 +20,13 @@ export default function LabMark({ size = 26, title }: Props) {
     >
       {title ? <title>{title}</title> : null}
       <path
-        d="M35.93 15.68A14.5 14.5 0 1 0 38.5 24L26.2 24"
-        strokeWidth="3.8"
+        d="M16 35V9H25A6.5 6.5 0 0 1 25 22H16M23.4 22L33 35"
+        strokeWidth="4"
         style={{ stroke: "var(--text)" }}
       />
       <path
-        d="M10.37 19.04A14.5 14.5 0 0 1 19.04 10.37"
-        strokeWidth="3.8"
+        d="M11 41H37"
+        strokeWidth="4"
         style={{ stroke: "var(--accent-light)" }}
       />
     </svg>

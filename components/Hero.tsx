@@ -60,7 +60,7 @@ export default function Hero() {
             transition={{ duration: reduced ? 0 : 0.85, ease: EASE, delay: reduced ? 0 : 0.28 }}
             data-reveal
           >
-            Local AI for Australia&apos;s regulated industries, built to be checked.
+            Local AI research for Australia&apos;s regulated industries, built to be checked.
           </motion.p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">

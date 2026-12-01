@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/products",
   title: "Products",
   description:
-    `CareCert, Carbonly and Exilink: ${numberWord(COUNTS.products).toLowerCase()} products from Geona Labs, ${numberWord(COUNTS.live).toLowerCase()} live today, each one checkable rather than announced.`,
+    `CareCert, trase and ExiLnk: ${numberWord(COUNTS.products).toLowerCase()} products from Reddara Labs, ${numberWord(COUNTS.live).toLowerCase()} live today, each one checkable rather than announced.`,
 });
 
 export default function ProductsPage() {

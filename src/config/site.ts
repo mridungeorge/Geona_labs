@@ -10,11 +10,11 @@ import evalData from "@/data/eval-results.json";
 export const DEFAULT_SITE_URL = "https://geona-beta.vercel.app";
 
 export const SITE = {
-  name: "Geona Labs",
-  shortName: "Geona",
+  name: "Reddara Labs",
+  shortName: "Reddara",
   tagline: "Applied AI research, proven on the ground.",
   description:
-    "Geona Labs researches, fine-tunes and evaluates local AI for Australia's regulated industries, then ships it as products you can check.",
+    "Reddara Labs researches, fine-tunes and evaluates local AI for Australia's regulated industries, and ships products you can check.",
   location: "Melbourne, Australia",
   /** Set NEXT_PUBLIC_SITE_URL on Vercel; trailing slash stripped. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, ""),
@@ -41,8 +41,8 @@ export type Stat = {
 /** Derived at the bottom of this file from TRACKS, PRODUCTS and MODEL. */
 
 export const PILL_ROW = {
-  avatars: ["C", "B", "E"],
-  avatarsLabel: "CareCert, Carbonly and Exilink",
+  avatars: ["C", "T", "E"],
+  avatarsLabel: "CareCert, trase and ExiLnk",
   pill: "Research lab · Melbourne, Australia",
 } as const;
 
@@ -140,11 +140,11 @@ export const MODEL = {
   name: "ISM Control Mapper",
   /** Parameter count in billions; feeds the home-page stat. */
   paramsB: 7,
-  headline: "The first model out of the lab.",
+  headline: "The lab's first model.",
   /** Short line for the home hero. */
-  blurb: "Maps security findings to Australian ISM controls.",
+  blurb: "In training to map security findings to Australian ISM controls.",
   summary:
-    "A 7B model fine-tuned to map security findings to Australian ISM controls. Built to run on the kind of hardware an Australian organisation can actually hold, not a datacentre it has to trust someone else with.",
+    "A 7B model being fine-tuned to map security findings to Australian ISM controls. Designed to run on the kind of hardware an Australian organisation can actually hold, not a datacentre it has to trust someone else with.",
   facts: [
     { label: "Base model", value: "Qwen2.5-7B" },
     { label: "Method", value: "QLoRA" },
@@ -215,30 +215,30 @@ export const PRODUCTS: Product[] = [
       "NDIS providers preparing for registration, audit and the evidence that sits between them.",
     researchHref: "/research#evaluation-and-verification",
     researchLabel: "The research behind CareCert",
-    dataHandling: "Sydney region; no participant data by design.",
+    dataHandling:
+      "Database, sign-in and files are stored in Sydney. Some processing happens outside Australia. Built not to store participant data.",
     pricing: null,
     cta: "Open CareCert",
   },
   {
-    id: "carbonly",
-    name: "Carbonly",
+    id: "trase",
+    name: "trase",
     status: "Live",
     href: "https://carbonly-five.vercel.app/",
-    tagline: "Carbon measurement and reporting for Australian organisations.",
+    tagline: "Verified records of trades work, and certificate estimates.",
     summary:
-      "Carbon measurement and reporting, built on the same local-model approach the lab uses everywhere else.",
-    audience:
-      "Australian organisations that report emissions and would rather compute them here than offshore the question.",
+      "A verified record of trades work at an address, plus a free estimate of Victorian VEU and NSW ESS certificates. Estimates are illustrative, not a quote. Its AI features run on NVIDIA's hosted API.",
+    audience: "Tradies and homeowners.",
   },
   {
     id: "exilink",
-    name: "Exilink",
-    status: "Research preview",
-    tagline: "A research preview that tests an idea in public.",
+    name: "ExiLnk",
+    status: "Live",
+    href: "https://exilnk.vercel.app/",
+    tagline: "Skills passports and evidence-based hiring.",
     summary:
-      "A research preview, not something you can buy. It exists to test an idea in public and will change shape.",
-    audience:
-      "Researchers and design partners who want to break it early.",
+      "Build a free skills passport, or compare consented applicants for an Australian role on the work evidence they provide.",
+    audience: "Early-career candidates and the Australian employers hiring them.",
   },
 ];
 
@@ -284,7 +284,7 @@ export const CONTACT = {
 export const ABOUT = {
   heading: "About the lab",
   name: "George Mridun",
-  body: "Geona Labs is an applied AI research lab in Melbourne. It studies whether small, local models can do regulated work, publishes how they are evaluated, and ships what survives as products.",
+  body: "Reddara Labs is an applied AI research lab in Melbourne. It studies whether small, local models can do regulated work, publishes how they are evaluated, and ships products you can open and check.",
   portfolio: { label: "georgemridun.dev", href: "https://georgemridun.dev" },
 } as const;
 

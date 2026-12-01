@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { SITE } from "@/src/config/site";
 
 export const alt =
-  "Geona Labs — applied AI research, proven on the ground.";
+  "Reddara Labs — applied AI research, proven on the ground.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,7 +16,7 @@ const OG = {
   base: "#050a08",
 };
 
-const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M35.93 15.68A14.5 14.5 0 1 0 38.5 24L26.2 24" stroke="#eef4f0" stroke-width="3.8"/><path d="M10.37 19.04A14.5 14.5 0 0 1 19.04 10.37" stroke="#9FD0BB" stroke-width="3.8"/></svg>`;
+const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M16 35V9H25A6.5 6.5 0 0 1 25 22H16M23.4 22L33 35" stroke="#eef4f0" stroke-width="4"/><path d="M11 41H37" stroke="#9FD0BB" stroke-width="4"/></svg>`;
 const MARK_SRC = `data:image/svg+xml,${encodeURIComponent(MARK_SVG)}`;
 
 export default function OpengraphImage() {
@@ -76,7 +76,7 @@ export default function OpengraphImage() {
             color: OG.muted,
           }}
         >
-          <span>Local models for Australia&apos;s regulated industries</span>
+          <span>Local AI research for Australia&apos;s regulated industries</span>
           <span>Melbourne, Australia</span>
         </div>
       </div>

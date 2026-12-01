@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/responsible-ai",
   title: "Responsible AI",
   description:
-    "How Geona Labs works: evaluation before claims, visible gaps, human sign-off and local data by default.",
+    "How Reddara Labs works: evaluation before claims, visible gaps, human sign-off and local data by default.",
 });
 
 const commitments = [

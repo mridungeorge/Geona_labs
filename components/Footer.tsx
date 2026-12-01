@@ -13,7 +13,7 @@ export default function Footer() {
             <Link
               href="/"
               className="inline-flex items-center gap-3"
-              aria-label="Geona Labs, home"
+              aria-label="Reddara Labs, home"
             >
               <span className="logo-button h-10 w-10">
                 <LabMark size={32} />

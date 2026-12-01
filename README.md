@@ -1,6 +1,6 @@
-# Geona Labs
+# Reddara Labs
 
-Marketing site for Geona Labs — *Applied AI research, proven on the ground.*
+Marketing site for Reddara Labs — *Applied AI research, proven on the ground.*
 
 A single Next.js 14 App Router project: four public routes, two supporting legal
 pages, a facts-only content model, and a motion system that degrades cleanly when
@@ -80,7 +80,7 @@ component. Change it there and every page follows:
 - `TRACKS` — six research tracks: question, first public output, status
 - `MODEL` — ISM Control Mapper facts, ticker lines, evaluation table
 - `PAPERS` — reports and protocols; `date: null` hides the date
-- `PRODUCTS` — CareCert, Carbonly, Exilink
+- `PRODUCTS` — CareCert, trase, ExiLnk
 - `ENGAGEMENTS`, `CONTACT`, `FOOTER_LINKS`
 
 ### Swapping the background video
@@ -145,17 +145,15 @@ touch targets, `lang="en-AU"`, and body text at or above 4.5:1.
 
 ## Identity
 
-The mark is a **G with one measured arc**: the ring of the initial, with a single
-mint segment standing in for the part being read. It says the name rather than the
-metaphor, and it is the only direction that stayed clean at 16px without a
-simplified variant.
+The mark is an **R on a ground line**: the initial standing on a single mint
+baseline, after the tagline "proven on the ground".
 
 - `components/LabMark.tsx` — the mark used in the header and footer (38px / 32px)
 - `app/icon.svg` — favicon: the mark on a dark tile so it survives light browser chrome
 - `app/opengraph-image.tsx` — the social card embeds the same SVG
 - `brand/mark-orbit.svg` — on dark
 - `brand/mark-orbit-inverse.svg` — on light
-- `brand/preview-v3.html` — letter marks: Orbit (chosen), Block, Contour, Meridian
+- `brand/preview-v3.html` — letter marks from the Geona Labs identity, kept as a record
 - `brand/preview-v2.html` — earlier core-sample directions, kept as a record
 - `brand/preview.html` — round one, kept as a record
 - `brand/header-test.html` — header application tests
@@ -233,10 +231,5 @@ Each of these was a deliberate call, not an oversight:
       and confirm the `ABOUT` copy and name.
 - [ ] **Set the contact-form env vars** (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`,
       `CONTACT_FROM_EMAIL`) in Vercel and verify the sender domain in Resend.
-- [ ] **Confirm the CareCert data-handling line** — “Sydney region; no participant
-      data by design” is a factual claim about a live product and must be verified
-      before publishing.
-- [ ] **Confirm the product one-liners** for Carbonly and Exilink against what the
-      products actually do today.
 - [ ] **Set `NEXT_PUBLIC_SITE_URL`** in Vercel (see above) and re-check
       `/sitemap.xml`, `/robots.txt` and the Open Graph card.

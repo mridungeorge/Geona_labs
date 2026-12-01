@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
   title: "Contact",
   description:
-    "Three ways to work with Geona Labs: a private AI pilot, a fine-tune and evaluation, or an AI security assessment.",
+    "Three ways to work with Reddara Labs: a private AI pilot, a fine-tune and evaluation, or an AI security assessment.",
 });
 
 export default function ContactPage() {

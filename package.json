@@ -1,8 +1,8 @@
 {
-  "name": "geona-labs",
+  "name": "reddara-labs",
   "version": "1.0.0",
   "private": true,
-  "description": "Geona Labs — applied AI research, proven on the ground.",
+  "description": "Reddara Labs — applied AI research, proven on the ground.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -42,7 +42,7 @@ export default function Header() {
       <div className="container-lab grid grid-cols-[auto_1fr_auto] items-center gap-3">
         <Link
           href="/"
-          aria-label="Geona Labs, home"
+          aria-label="Reddara Labs, home"
           className="inline-flex items-center gap-3 rounded-full"
           tabIndex={open ? -1 : undefined}
           style={{
@@ -55,7 +55,7 @@ export default function Header() {
             <LabMark size={38} />
           </span>
           <span className="hidden text-[13.5px] font-medium tracking-[-0.01em] text-white min-[420px]:block">
-            Geona Labs
+            Reddara Labs
           </span>
         </Link>
 
