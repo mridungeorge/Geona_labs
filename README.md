@@ -145,14 +145,17 @@ touch targets, `lang="en-AU"`, and body text at or above 4.5:1.
 
 ## Identity
 
-The mark is an **R on a ground line**: the initial standing on a single mint
-baseline, after the tagline "proven on the ground".
+The mark is a **woven R**: one ribbon with a single crossing, the leg in mint.
+It reads from about 32px, so the header, footer, social card and Apple touch icon
+use it. The browser-tab favicon (`app/icon.svg`, `app/favicon.ico`) uses the
+simpler R on a ground line (`brand/mark-r3.svg`), which holds up at 16px.
 
 - `components/LabMark.tsx` — the mark used in the header and footer (38px / 32px)
-- `app/icon.svg` — favicon: the mark on a dark tile so it survives light browser chrome
+- `app/icon.svg` — favicon: the R3 mark on a dark tile so it survives light browser chrome
 - `app/opengraph-image.tsx` — the social card embeds the same SVG
-- `brand/mark-orbit.svg` — on dark
-- `brand/mark-orbit-inverse.svg` — on light
+- `brand/mark-orbit.svg` — woven R, on dark
+- `brand/mark-orbit-inverse.svg` — woven R, on light
+- `brand/mark-r3.svg` — R on a ground line, the small-size mark
 - `brand/preview-v3.html` — letter marks from the Geona Labs identity, kept as a record
 - `brand/preview-v2.html` — earlier core-sample directions, kept as a record
 - `brand/preview.html` — round one, kept as a record
