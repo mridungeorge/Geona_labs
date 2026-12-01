@@ -285,6 +285,8 @@ export const ABOUT = {
   heading: "About the lab",
   name: "George Mridun",
   body: "Reddara Labs is an applied AI research lab in Melbourne. It studies whether small, local models can do regulated work, publishes how they are evaluated, and ships products you can open and check.",
+  study:
+    "Also studying part-time for a Master of Research Studies at Torrens University Australia (in progress), on how to trust AI-based vulnerability scanning in DevSecOps pipelines in Australian healthcare IT. It is separate from the lab's work.",
   portfolio: { label: "georgemridun.dev", href: "https://georgemridun.dev" },
 } as const;
 
