@@ -37,7 +37,6 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           {/* Satori only renders an inline SVG through <img>, never as a CSS background. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={MARK_SRC} width={58} height={58} alt="" />
           <div style={{ display: "flex", fontSize: 24, letterSpacing: "-0.01em" }}>
             {SITE.name}

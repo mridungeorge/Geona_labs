@@ -2,7 +2,7 @@
 
 Marketing site for Reddara Labs — *Applied AI research, proven on the ground.*
 
-A single Next.js 14 App Router project: four public routes, two supporting legal
+A single Next.js 16 App Router project: four public routes, two supporting legal
 pages, a facts-only content model, and a motion system that degrades cleanly when
 the visitor asks for reduced motion.
 
@@ -17,13 +17,13 @@ the element that would show it is hidden. Values still to supply are listed in
 
 | | |
 |---|---|
-| Framework | Next.js `14.2.35` (App Router, TypeScript strict) |
+| Framework | Next.js `16.4.6` (App Router, TypeScript strict) |
 | Styling | Tailwind CSS `3.4` + CSS custom properties in `app/globals.css` |
 | Motion | Framer Motion `11` (entrances) + GSAP `3.15` ScrollTrigger (scroll-linked) |
 | Fonts | `next/font/google` — Inter 400/500/600, DotGothic16 400 |
 | Deployment | Vercel (static export not used; `next build` output is prerendered) |
 
-Requirements: Node `>= 18.17`.
+Requirements: Node `>= 20.9`.
 
 ---
 
@@ -37,7 +37,7 @@ npm run dev        # http://localhost:3000
 ```bash
 npm run build      # production build; must finish with zero warnings
 npm start          # serve the production build on :3000
-npm run lint       # eslint-config-next
+npm run lint       # eslint with eslint-config-next
 npm run typecheck  # tsc --noEmit
 ```
 
@@ -169,8 +169,8 @@ in **Penpot**, **Graphite** or Inkscape before it goes near the site.
 
 ## Verification
 
-Measured against the production build (`next start`) with Lighthouse, mobile
-emulation unless noted:
+Measured on Next.js 14, before the upgrade to 16, against the production build
+(`next start`) with Lighthouse, mobile emulation unless noted:
 
 | Route | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
