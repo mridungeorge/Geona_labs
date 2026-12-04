@@ -287,6 +287,58 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+/** Not released: no external links, and deliberately outside PRODUCTS and COUNTS. */
+export type DevProduct = {
+  id: string;
+  name: string;
+  status: "Building" | "Design";
+  audience: string;
+  description: string;
+  points: string[];
+  research?: { href: string; label: string };
+};
+
+export const IN_DEVELOPMENT = {
+  id: "in-development",
+  heading: "In development",
+  intro:
+    "Products we're building now. Not yet released — no live link until they pass our own review.",
+  products: [
+    {
+      id: "mep-copilot",
+      name: "MEP Co-pilot",
+      status: "Building",
+      audience: "Australian mechanical building services (HVAC) engineers",
+      description:
+        "From drawing to verification for mechanical services. Generates HVAC layouts and diagrams from scratch or from architect drawings, checks them against Australian standards, and keeps a qualified engineer in control of every sign-off.",
+      points: [
+        "Australian standards layer on top of general drawing agents",
+        "New drawings from scratch, or from architect sets",
+        "Guided input for engineers who don't want to write prompts",
+        "Engineer validates every output before it's used",
+      ],
+      research: {
+        href: "/research#physical-systems",
+        label: "Related research: HVAC digital twin track",
+      },
+    },
+    {
+      id: "cloud-forge",
+      name: "Cloud Forge",
+      status: "Building",
+      audience: "Solution architects and cloud engineers",
+      description:
+        "An AI solution architect for AWS, Azure and GCP. A guided questionnaire turns your priorities into a cloud design you can edit, then generates the Terraform and Ansible to deploy it.",
+      points: [
+        "Choose what matters most: availability, backup or security",
+        "Edit the design and see it per provider",
+        "Cost estimate across all three clouds",
+        "Test the design locally on Docker and Kubernetes before deploying",
+      ],
+    },
+  ] as DevProduct[],
+};
+
 /* ------------------------------------------------------------------ */
 /* Contact                                                             */
 /* ------------------------------------------------------------------ */

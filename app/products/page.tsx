@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import Footer from "@/components/Footer";
+import DevProductCard from "@/components/DevProductCard";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import ScrollFX from "@/components/ScrollFX";
 import VideoBackdrop from "@/components/VideoBackdrop";
-import { COUNTS, PRODUCTS, numberWord } from "@/src/config/site";
+import { COUNTS, IN_DEVELOPMENT, PRODUCTS, numberWord } from "@/src/config/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/products",
@@ -70,6 +71,28 @@ export default function ProductsPage() {
                 </Link>
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        <section
+          id={IN_DEVELOPMENT.id}
+          aria-labelledby="in-development-heading"
+          className="section-tight scroll-mt-24 pt-0"
+        >
+          <div className="container-lab">
+            <Reveal>
+              <h2 id="in-development-heading" className="display h-section">
+                {IN_DEVELOPMENT.heading}
+              </h2>
+              <p className="lede mb-8 mt-4">{IN_DEVELOPMENT.intro}</p>
+            </Reveal>
+            <div className="grid gap-5 md:grid-cols-2">
+              {IN_DEVELOPMENT.products.map((product, index) => (
+                <Reveal key={product.id} delay={index * 0.08} className="h-full">
+                  <DevProductCard product={product} />
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
       </main>

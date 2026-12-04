@@ -79,6 +79,7 @@ component. Change it there and every page follows:
 - `STATS` — dataset, product and running-track counts are derived; `HF_MODEL_COUNT` is set by hand
 - `TRACKS` — seven research tracks: question, first public output, status
 - `MODEL` — ISM Control Mapper facts, ticker lines, evaluation table
+- `IN_DEVELOPMENT` — unreleased products; not counted in the stats
 - `PAPERS` — reports and protocols; `date: null` hides the date
 - `PRODUCTS` — CareCert, trase, ExiLnk
 - `ENGAGEMENTS`, `CONTACT`, `FOOTER_LINKS`

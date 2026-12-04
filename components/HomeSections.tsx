@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
 import StatusBadge from "./StatusBadge";
-import { ABOUT, PRODUCTS } from "@/src/config/site";
+import { ABOUT, IN_DEVELOPMENT, PRODUCTS } from "@/src/config/site";
 
 export default function HomeSections() {
   return (
@@ -41,6 +41,11 @@ export default function HomeSections() {
         <p className="mt-6 text-[14px] text-[var(--muted)]">
           Each row opens its entry on the Products page.
         </p>
+        <Link href={`/products#${IN_DEVELOPMENT.id}`} className="link-arrow mt-3">
+          Also in development:{" "}
+          {IN_DEVELOPMENT.products.map((product) => product.name).join(" and ")}
+          {"\u00a0"}→
+        </Link>
       </section>
 
       <section
