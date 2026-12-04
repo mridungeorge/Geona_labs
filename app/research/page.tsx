@@ -2,23 +2,23 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Footer from "@/components/Footer";
 import ModelCard from "@/components/ModelCard";
+import RepoLinks from "@/components/RepoLinks";
 import Reveal from "@/components/Reveal";
 import ScrollFX from "@/components/ScrollFX";
 import TrackList from "@/components/TrackList";
 import VideoBackdrop from "@/components/VideoBackdrop";
 import { getPublishedPosts } from "@/lib/posts";
-import { COUNTS, PAPERS, numberWord } from "@/src/config/site";
+import { COUNTS, HVAC, HVAC_REPOS, PAPERS, numberWord } from "@/src/config/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/research",
   title: "Research",
   description:
-    `${numberWord(COUNTS.tracks)} research tracks on small, local models doing regulated work: domain fine-tuning, evaluation, sovereign inference, agentic systems, retrieval for regulation and AI security.`,
+    `${numberWord(COUNTS.tracks)} research tracks on small, local models doing regulated work: domain fine-tuning, evaluation, sovereign inference, agentic systems, retrieval for regulation, AI security and physical systems.`,
 });
 
 export default function ResearchPage() {
   const posts = getPublishedPosts();
-  const planned = COUNTS.tracks - COUNTS.tracksInProgress;
 
   return (
     <>
@@ -36,8 +36,9 @@ export default function ResearchPage() {
               {numberWord(COUNTS.tracks)} tracks. Each one has a question we can
               answer in public and a first output we can show you.{" "}
               {numberWord(COUNTS.tracksInProgress)} are running now;{" "}
-              {numberWord(planned).toLowerCase()} are planned in the order we
-              would take them.
+              {numberWord(COUNTS.tracksPlanned).toLowerCase()} are planned in the
+              order we would take them. {numberWord(COUNTS.tracksPublished)} is
+              published.
             </p>
           </div>
         </section>
@@ -58,6 +59,22 @@ export default function ResearchPage() {
               </div>
             </Reveal>
             <TrackList />
+          </div>
+        </section>
+
+        <section aria-labelledby="published-heading" className="section-tight pb-0">
+          <div className="container-lab">
+            <Reveal>
+              <h2 id="published-heading" className="display h-section mb-6">
+                Published models
+              </h2>
+              <div className="border-t border-[color:var(--line)] pt-5">
+                <p className="mb-4 max-w-[68ch] text-[14px] leading-relaxed text-white/70">
+                  {HVAC.name}, on Hugging Face.
+                </p>
+                <RepoLinks links={HVAC_REPOS} />
+              </div>
+            </Reveal>
           </div>
         </section>
 

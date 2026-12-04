@@ -56,7 +56,7 @@ export default function HomeSections() {
               <p className="max-w-[44ch] text-[clamp(18px,1.6vw,22px)] leading-[1.55] text-white">
                 {ABOUT.body}
               </p>
-              <p className="mt-8 text-[15px] text-[var(--muted)]">Run by {ABOUT.name}.</p>
+              <p className="mt-8 text-[15px] text-[var(--muted)]">{ABOUT.founded}</p>
               <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-[var(--muted)]">
                 {ABOUT.study}
               </p>

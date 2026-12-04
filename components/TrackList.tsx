@@ -6,6 +6,7 @@ import { TRACKS, type Track } from "@/src/config/site";
 import { useCountUp } from "@/lib/hooks";
 import { EASE } from "@/lib/motion";
 import StatusBadge from "./StatusBadge";
+import RepoLinks from "./RepoLinks";
 
 function TrackNumber({
   index,
@@ -67,8 +68,16 @@ function TrackRow({
           <span className="text-[11.5px] font-medium text-[var(--accent-light)]">
             First public output
           </span>
-          <span className="text-[var(--muted)]">{track.output}</span>
+          {track.output ? (
+            <span className="text-[var(--muted)]">{track.output}</span>
+          ) : null}
+          {track.links ? <RepoLinks links={track.links} /> : null}
         </p>
+        {track.note ? (
+          <p className="mt-3 max-w-[62ch] text-[13px] leading-relaxed text-[var(--muted)]">
+            {track.note}
+          </p>
+        ) : null}
       </div>
 
       <div className="track-badge justify-self-start md:justify-self-end">

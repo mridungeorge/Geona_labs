@@ -12,6 +12,8 @@ const tone: Record<string, string> = {
   Live: "badge badge-live",
   "Research preview": "badge badge-preview",
   Planned: "badge",
+  Published: "badge badge-live",
+  Rebuilding: "badge badge-preview",
 };
 
 export default function StatusBadge({ status, pulse = false }: Props) {

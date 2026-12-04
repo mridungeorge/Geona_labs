@@ -4,8 +4,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import DotGrid from "./DotGrid";
 import MagneticButton from "./MagneticButton";
 import StatusBadge from "./StatusBadge";
+import RepoLinks from "./RepoLinks";
 import Link from "next/link";
-import { MODEL, SITE } from "@/src/config/site";
+import { HVAC, HVAC_REPOS, MODEL, SITE } from "@/src/config/site";
 import { EASE } from "@/lib/motion";
 
 export default function Hero() {
@@ -73,21 +74,43 @@ export default function Hero() {
           </div>
         </div>
 
+        <div className="flex min-w-0 flex-col gap-4">
         <motion.aside
           className="card min-w-0 p-6 md:p-7"
-          aria-label={`${MODEL.name}, the first model`}
+          aria-label={`${HVAC.name}, featured project`}
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduced ? 0 : 0.85, ease: EASE, delay: reduced ? 0 : 0.4 }}
           data-reveal
         >
           <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="display text-[clamp(22px,2.2vw,30px)]">{HVAC.name}</h2>
+            <StatusBadge status={HVAC.status} />
+          </div>
+          <p className="mt-3 text-[14px] leading-relaxed text-[var(--muted)]">
+            {HVAC.pipeline}
+          </p>
+          <dl className="mt-6">
+            <dt className="text-[12px] text-[var(--muted)]">Hardware</dt>
+            <dd className="mt-1.5 text-[15px] text-white">{HVAC.hardware}</dd>
+          </dl>
+          <div className="mt-5">
+            <RepoLinks links={HVAC_REPOS} />
+          </div>
+        </motion.aside>
+
+        <motion.aside
+          className="card min-w-0 p-6 md:p-7"
+          aria-label={MODEL.name}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduced ? 0 : 0.85, ease: EASE, delay: reduced ? 0 : 0.5 }}
+          data-reveal
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="display text-[clamp(22px,2.2vw,30px)]">{MODEL.name}</h2>
             <StatusBadge status="In progress" />
           </div>
-          <p className="mt-3 text-[14px] leading-relaxed text-[var(--muted)]">
-            {MODEL.headline} {MODEL.blurb}
-          </p>
           <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5">
             {MODEL.facts.map((fact) =>
               fact.value ? (
@@ -104,14 +127,8 @@ export default function Hero() {
               </dd>
             </div>
           </dl>
-          <div className="ticker mt-6" aria-hidden="true">
-            {MODEL.ticker.map((line) => (
-              <span key={line} className="ticker-line">
-                {line}
-              </span>
-            ))}
-          </div>
         </motion.aside>
+        </div>
         </div>
       </div>
     </section>

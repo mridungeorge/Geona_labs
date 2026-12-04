@@ -7,7 +7,7 @@ import evalData from "@/data/eval-results.json";
  * README "Before launch".
  */
 
-export const DEFAULT_SITE_URL = "https://geona-beta.vercel.app";
+export const DEFAULT_SITE_URL = "https://reddara.vercel.app";
 
 export const SITE = {
   name: "Reddara Labs",
@@ -38,7 +38,7 @@ export type Stat = {
   label: string;
 };
 
-/** Derived at the bottom of this file from TRACKS, PRODUCTS and MODEL. */
+/** Built at the bottom of this file. */
 
 export const PILL_ROW = {
   avatars: ["C", "T", "E"],
@@ -50,7 +50,9 @@ export const PILL_ROW = {
 /* Research                                                            */
 /* ------------------------------------------------------------------ */
 
-export type TrackStatus = "In progress" | "Planned";
+export type ExternalRef = { label: string; href: string };
+
+export type TrackStatus = "In progress" | "Planned" | "Published";
 
 export type Track = {
   id: string;
@@ -59,7 +61,40 @@ export type Track = {
   question: string;
   output: string;
   status: TrackStatus;
+  note?: string;
+  /** Shown after the output text. */
+  links?: ExternalRef[];
 };
+
+const HF = "https://huggingface.co";
+const hfModel = (repo: string): ExternalRef => ({ label: repo, href: `${HF}/GeMri98/${repo}` });
+
+export const HVAC = {
+  name: "HVAC Digital Twin series",
+  status: "Published",
+  pipeline:
+    "RC thermal digital twin + PPO agent + QLoRA LLM explainer → tool-use agent → GRPO setpoint controller → v16 fault diagnosis",
+  hardware: "Colab T4 → Kaggle 2×T4",
+  models: [
+    "hvac-twin-explainer",
+    "hvac-twin-explainer-v4",
+    "hvac-twin-agent-v5",
+    "hvac-twin-grpo-v8",
+    "hvac-digital-twin-v16",
+  ].map(hfModel),
+  datasets: [
+    { label: "hvac-fdd-bench", href: `${HF}/datasets/GeMri98/hvac-fdd-bench` },
+  ] as ExternalRef[],
+};
+
+/** Every HVAC repo, datasets labelled, for lists that mix the two. */
+export const HVAC_REPOS: ExternalRef[] = [
+  ...HVAC.models,
+  ...HVAC.datasets.map((d) => ({ ...d, label: `${d.label} (dataset)` })),
+];
+
+/** Supplied by the lab; not derived from HVAC.models, which lists a subset. */
+const HF_MODEL_COUNT = 6;
 
 export const TRACKS: Track[] = [
   {
@@ -80,6 +115,8 @@ export const TRACKS: Track[] = [
       "How do you show that a small local model is right often enough to rely on, and know exactly where it is wrong?",
     output:
       "An open evaluation harness and a per-task results table.",
+    note:
+      "A shared evaluation layer runs across CareCert and trase: output, latency and cost are logged and checked against hand-written known-correct sets.",
     status: "In progress",
   },
   {
@@ -122,6 +159,15 @@ export const TRACKS: Track[] = [
       "A threat model for on-premise inference, mapped to the ISM.",
     status: "Planned",
   },
+  {
+    id: "physical-systems",
+    number: "07",
+    title: "Physical systems",
+    question: "Digital twins, RL and LLM explainers.",
+    output: "",
+    links: HVAC_REPOS,
+    status: "Published",
+  },
 ];
 
 export type EvalValue = string | number | null;
@@ -138,8 +184,6 @@ export type EvalResults = {
 
 export const MODEL = {
   name: "ISM Control Mapper",
-  /** Parameter count in billions; feeds the home-page stat. */
-  paramsB: 7,
   headline: "The lab's first model.",
   /** Short line for the home hero. */
   blurb: "In training to map security findings to Australian ISM controls.",
@@ -187,7 +231,7 @@ export const PAPERS = [
 export type Product = {
   id: string;
   name: string;
-  status: "Live" | "Research preview";
+  status: "Live" | "Research preview" | "Rebuilding";
   flagship?: boolean;
   href?: string;
   summary: string;
@@ -231,13 +275,14 @@ export const PRODUCTS: Product[] = [
     audience: "Tradies and homeowners.",
   },
   {
-    id: "exilink",
+    id: "exilnk",
     name: "ExiLnk",
-    status: "Live",
+    status: "Rebuilding",
     href: "https://exilnk.vercel.app/",
-    tagline: "Skills passports and evidence-based hiring.",
+    tagline:
+      "Work-defence verification — candidates defend decisions in their own submitted work.",
     summary:
-      "Build a free skills passport, or compare consented applicants for an Australian role on the work evidence they provide.",
+      "Work-defence verification — candidates defend decisions in their own submitted work.",
     audience: "Early-career candidates and the Australian employers hiring them.",
   },
 ];
@@ -283,7 +328,7 @@ export const CONTACT = {
 
 export const ABOUT = {
   heading: "About the lab",
-  name: "George Mridun",
+  founded: "Founded 2025 by George Mridun, research scientist and AI engineer.",
   body: "Reddara Labs is an applied AI research lab in Melbourne. It studies whether small, local models can do regulated work, publishes how they are evaluated, and ships products you can open and check.",
   study:
     "Also studying part-time for a Master of Research Studies at Torrens University Australia (in progress), on how to trust AI-based vulnerability scanning in DevSecOps pipelines in Australian healthcare IT. It is separate from the lab's work.",
@@ -306,12 +351,14 @@ export const COUNTS = {
   tracks: TRACKS.length,
   tracksInProgress: TRACKS.filter((t) => t.status === "In progress").length,
   products: PRODUCTS.length,
+  tracksPlanned: TRACKS.filter((t) => t.status === "Planned").length,
+  tracksPublished: TRACKS.filter((t) => t.status === "Published").length,
   live: PRODUCTS.filter((p) => p.status === "Live").length,
 };
 
 export const STATS: Stat[] = [
-  { glyph: "#", value: COUNTS.tracks, label: "Research tracks" },
+  { glyph: "#", value: HF_MODEL_COUNT, label: "Models on Hugging Face" },
+  { glyph: "+", value: HVAC.datasets.length, label: "Open benchmark dataset" },
   { glyph: "*", value: COUNTS.products, label: "Products" },
-  { glyph: ">", value: COUNTS.live, label: "Live today" },
-  { glyph: "<", value: MODEL.paramsB, suffix: "B", label: "Parameter model in training" },
+  { glyph: ">", value: COUNTS.tracksInProgress, label: "Research tracks running" },
 ];

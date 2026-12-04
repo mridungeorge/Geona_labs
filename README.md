@@ -55,7 +55,7 @@ npm run typecheck  # tsc --noEmit
    ```
 
    This drives canonical URLs, Open Graph images, `sitemap.xml` and `robots.txt`.
-   Without it the site falls back to `https://geona-beta.vercel.app`.
+   Without it the site falls back to `https://reddara.vercel.app`.
    Also set the contact-form variables from `.env.example`:
    `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
 4. Deploy, then attach the domain under **Settings → Domains** and update
@@ -76,8 +76,8 @@ component. Change it there and every page follows:
 - `SITE` — name, tagline, description, location, fallback URL
 - `VIDEO_SRC` — the background film (one constant)
 - `NAV` — the three primary links
-- `STATS` — derived from `TRACKS`, `PRODUCTS` and `MODEL.paramsB`, so counts cannot drift
-- `TRACKS` — six research tracks: question, first public output, status
+- `STATS` — dataset, product and running-track counts are derived; `HF_MODEL_COUNT` is set by hand
+- `TRACKS` — seven research tracks: question, first public output, status
 - `MODEL` — ISM Control Mapper facts, ticker lines, evaluation table
 - `PAPERS` — reports and protocols; `date: null` hides the date
 - `PRODUCTS` — CareCert, trase, ExiLnk
