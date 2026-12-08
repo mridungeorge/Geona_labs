@@ -251,7 +251,7 @@ export const PRODUCTS: Product[] = [
     name: "CareCert",
     status: "Live",
     flagship: true,
-    href: "https://ndiscert.vercel.app/",
+    href: "https://carecert.reddara.dev",
     tagline: "Compliance evidence for NDIS providers.",
     summary:
       "The flagship. CareCert is the lab's compliance product for NDIS providers, and the first place the research meets a real workflow.",
@@ -268,7 +268,7 @@ export const PRODUCTS: Product[] = [
     id: "trase",
     name: "trase",
     status: "Live",
-    href: "https://carbonly-five.vercel.app/",
+    href: "https://trase.reddara.dev",
     tagline: "Verified records of trades work, and certificate estimates.",
     summary:
       "A verified record of trades work at an address, plus a free estimate of Victorian VEU and NSW ESS certificates. Estimates are illustrative, not a quote. Its AI features run on NVIDIA's hosted API.",
@@ -278,7 +278,7 @@ export const PRODUCTS: Product[] = [
     id: "exilnk",
     name: "ExiLnk",
     status: "Rebuilding",
-    href: "https://exilnk.vercel.app/",
+    href: "https://exilnk.reddara.dev",
     tagline:
       "Work-defence verification — candidates defend decisions in their own submitted work.",
     summary:
