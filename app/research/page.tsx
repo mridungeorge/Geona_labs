@@ -37,8 +37,8 @@ export default function ResearchPage() {
               answer in public and a first output we can show you.{" "}
               {numberWord(COUNTS.tracksInProgress)} are running now;{" "}
               {numberWord(COUNTS.tracksPlanned).toLowerCase()} are planned in the
-              order we would take them. {numberWord(COUNTS.tracksPublished)} is
-              published.
+              order we would take them. {numberWord(COUNTS.tracksPublished)}{" "}
+              {COUNTS.tracksPublished === 1 ? "is" : "are"} published.
             </p>
           </div>
         </section>

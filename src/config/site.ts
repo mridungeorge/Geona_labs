@@ -94,7 +94,7 @@ export const HVAC_REPOS: ExternalRef[] = [
 ];
 
 /** Supplied by the lab; not derived from HVAC.models, which lists a subset. */
-const HF_MODEL_COUNT = 6;
+const HF_MODEL_COUNT = 7;
 
 export const TRACKS: Track[] = [
   {
@@ -156,8 +156,11 @@ export const TRACKS: Track[] = [
     question:
       "What does an attacker actually do to a locally hosted model, and which of those attacks change a compliance decision?",
     output:
-      "A threat model for on-premise inference, mapped to the ISM.",
-    status: "Planned",
+      "AgentGuard — Qwen2.5-3B with QLoRA. Checks a proposed agent tool call against the task, approved scope and recent history, and returns allow or block with a reason.",
+    links: [hfModel("agentguard-qwen2.5-3b-lora")],
+    note:
+      "Research prototype on synthetic data, not a production security control. On converted InjecAgent action checks it blocked 78% of attacks (156/200) with no legitimate checks blocked. Next: a threat model for on-premise inference, mapped to the ISM.",
+    status: "Published",
   },
   {
     id: "physical-systems",
